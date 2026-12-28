@@ -59,6 +59,7 @@ Examples request a workflow; they do not bypass approval, execution, privacy, or
 | Skill | Purpose | Example request |
 | --- | --- | --- |
 | [kotlin-spring-backend](../agent/skills/kotlin-spring-backend/SKILL.md) | Implement and debug the repository’s Spring Boot stack. | “Add a validated Spring endpoint using existing patterns.” |
+| [kotlin-spring-hexagonal-service](../agent/skills/kotlin-spring-hexagonal-service/SKILL.md) | Separate domain rules, use cases, ports and adapters in Kotlin Spring services. | “Where should the reservation rule and database update live?” |
 | [ktor-backend](../agent/skills/ktor-backend/SKILL.md) | Implement Ktor routes, contracts, persistence, and tests. | “Add a Ktor route with request validation.” |
 | [ktor-runtime-troubleshooting](../agent/skills/ktor-runtime-troubleshooting/SKILL.md) | Diagnose Ktor plugin scope, ordering, and context. | “Find why this route has no authenticated principal.” |
 | [kotlin-functional-style](../agent/skills/kotlin-functional-style/SKILL.md) | Write readable expression-oriented, null-safe Kotlin. | “Simplify these Kotlin collection transformations.” |
@@ -120,6 +121,7 @@ For source-driven documentation, `documentation-and-adrs` includes [layered auth
 | [i-have-adhd](../agent/skills/i-have-adhd/SKILL.md) | Keep replies answer-first, focused, and easy to follow. | “Explain this one step at a time.” |
 | [caveman](../agent/skills/caveman/SKILL.md) | Compress wording while retaining technical substance. | “Use caveman mode for this explanation.” |
 | [grill-me](../agent/skills/grill-me/SKILL.md) | Guide an explicit interview one decision at a time. | “Use grill-me to help me choose a design.” |
+| [karpathy-guidelines](../agent/skills/karpathy-guidelines/SKILL.md) | Surface assumptions, limit the change and define how to verify it. | “Keep this fix scoped to the reported failure.” |
 | [lesson-learned](../agent/skills/lesson-learned/SKILL.md) | Extract lessons supported by the current work. | “What did we learn from this fix?” |
 
 ## Plugin-owned Ponytail skills

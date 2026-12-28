@@ -1,8 +1,9 @@
 # Commands quick reference
 
 Run these inside an OMP conversation opened from the repository you want to work on.
-The six custom workflows below are defined in `agent/commands/`. They are agent
-instructions, not shell commands or permission sandboxes.
+The five global workflows live in `agent/commands/`. The research profile adds
+`/research-report` from `profiles/commands/`. These are agent instructions,
+not shell commands or permission sandboxes.
 
 | Command | What it does | Example | Profiles |
 | --- | --- | --- | --- |
@@ -11,7 +12,7 @@ instructions, not shell commands or permission sandboxes.
 | [developer-docs](../agent/commands/developer-docs.md) | Creates, updates, regenerates or improves source-backed docs and their visuals. `audit` reports gaps without edits. | `/developer-docs regenerate onboarding journeys` | All |
 | [arena](../agent/commands/arena.md) | Compares approaches, then follows the chosen available command's workflow once. | `/arena developer-docs explain the request flow` | All |
 | [pr-comments](../agent/commands/pr-comments.md) | Reads all PR comments, writes `PR_COMMENTS.md`, and applies supported fixes locally. Does not reply on GitHub. | `/pr-comments 42` | All |
-| `research-report` | Saves cited findings locally without editing the research subject. | `/research-report compare deployment options` | Research |
+| [research-report](../profiles/commands/research-report.md) | Saves cited findings locally without editing the research subject. | `/research-report compare deployment options` | Research |
 
 ## Arguments and limits
 

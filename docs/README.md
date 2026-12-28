@@ -27,8 +27,8 @@ To inspect the selected catalog without model requests or MCP connections:
 ohMyPi -model=astra -type=research --inspect
 ```
 
-Read the unavailable-resource lists and warnings. A successful inspection does not
-prove authentication or runtime readiness. Restart OMP after resource changes.
+Check the selected names and `unavailableCommands`. Inspection does not test
+skills, providers or MCP servers. Restart OMP after resource changes.
 
 ## Names mean different things
 

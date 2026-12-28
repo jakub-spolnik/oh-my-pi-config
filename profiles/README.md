@@ -62,21 +62,22 @@ Request specifications and ADRs in natural language. Substantial documentation i
 - Add model selectors under `models.<alias>.modelRoles`. Keep the full role map
   so native settings cannot supply a different model for an omitted role.
 - Add skill names under `global.skills` or `types.<type>.skills`.
-- Add command names to the corresponding `commands` list; keep command bodies
-  in `agent/commands/*.md`.
+- Put global commands in `agent/commands/` and list them in `global.commands`.
+  Put profile-only commands in `profiles/commands/` and list them under each
+  applicable `types.<type>.commands`. Files in `agent/commands/` load globally.
 - Add MCP names only after configuring their connections privately. The public
   snapshot includes a GitNexus example and pinned GitHub/Context7 plugin metadata.
   Other selected integrations are optional and require local setup.
 
-`--inspect` performs native discovery without model requests or MCP connections.
-Read `unavailableSkillPatterns`, `unavailableCommands`, `unavailableMcpServers`,
-and `warnings`; a zero exit code alone does not mean every dependency is ready.
+`--inspect` prints the selected names and role settings without starting OMP.
+`fileCommands` lists the command files found. A nonempty `unavailableCommands`
+list blocks launch. Inspection does not check installed skills or MCP servers.
 
 ## Boundaries
 
-The launcher adds a temporary configuration overlay and a status label. Skills
-are filtered by resolved name; file commands and MCP servers use exact names.
-Built-in and extension commands remain available. Profile selection is not a sandbox.
+The launcher adds a temporary settings overlay, status label and profile commands.
+It passes skill and MCP names to OMP. Project, built-in and plugin commands
+remain available. Profile selection is not a sandbox.
 
 Extra native `--config` files load before the launcher overlay. Native role flags
 can explicitly override model roles. The launcher rejects options that bypass

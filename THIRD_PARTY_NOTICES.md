@@ -16,6 +16,40 @@ License: MIT.
 
 The package version and dependency integrity are recorded in `plugins/package.json` and `plugins/bun.lock`. Preserve the package's own license notices if you redistribute its code.
 
+The footer patch includes excerpts from Tersio's `extensions/shared/status.ts`.
+The following MIT license applies to those excerpts:
+
+```text
+Copyright (c) 2026 KurutoDenzeru
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Karpathy guidelines
+
+[Local adaptation](agent/skills/karpathy-guidelines/SKILL.md) of
+[Multica's skill](https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines/SKILL.md),
+attributed upstream to forrestchang. This is not an official Karpathy publication.
+The pinned source declares MIT but has no standalone license or copyright notice.
+Check the [provenance](agent/skills/karpathy-guidelines/provenance.json) and
+applicable notices before redistribution.
+
 ## React performance
 
 File: `agent/skills/react-best-practices/performance-workflow.md`

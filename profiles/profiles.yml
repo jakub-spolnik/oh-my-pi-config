@@ -144,6 +144,7 @@ global:
     - caveman
     - ponytail
     - ponytail-review
+    - karpathy-guidelines
     - lesson-learned
     - arena
     - archify
@@ -184,6 +185,7 @@ types:
       - kotlin-functional-style
       - kotlin-quality-gates
       - kotlin-spring-backend
+      - kotlin-spring-hexagonal-service
       - jackson-kotlin-serialization-specialist
       - kotlin-spring-proxy-compatibility
       - gradle-kotlin-dsl-doctor
@@ -214,6 +216,8 @@ types:
       - code-research
       - web-research
       - feature-design
+      - customer-evidence
+      - domain-modeling
       - prototype
       - typescript-javascript-clean-code
       - react-best-practices
@@ -221,6 +225,9 @@ types:
       - design-taste-frontend
       - frontend-testing-debugging
       - impeccable
+      - ui-ux-pro-max
+      - penpot-design-studio
+      - penpot-uiux-design
       - shadcn
       - api-design
       - api-robustness

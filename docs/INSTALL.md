@@ -5,15 +5,11 @@ or install plugins. Review executable skills and third-party notices before use.
 
 ## Prerequisites
 
-- OMP 19.0.0 and Bun on `PATH`; the launcher expects the Bun global package layout
-  (`../install/global/node_modules/@oh-my-pi/pi-coding-agent` relative to the resolved
-  `omp` executable directory) and imports that package's source modules.
+- Bun and the [OMP CLI](../bin/README.md#prerequisites) on `PATH`. Standalone
+  OMP installations work without a Bun global package directory.
 - Provider access for the selected model, or a configured LM Studio connection for `f2p`.
 - A Nerd Font for the configured terminal symbols.
 - Separate setup for the plugins and optional runtimes in [PACKAGES.md](PACKAGES.md).
-
-This snapshot targets the installed OMP 19.0.0 executable. Internal source APIs
-and package layouts can change; inspect the exported setup with your installation.
 
 ## Fresh installation
 
@@ -62,8 +58,10 @@ ln -s "$HOME/.omp/bin/ohMyPi.mjs" "$HOME/.local/bin/ohMyPi"
    Backups may contain credentials and session data; never commit them.
 2. Compare the current configuration with this checkout. Merge `agent/config.yml`
    and rule files deliberately; do not overwrite unrelated preferences.
-3. Copy `bin/` and `profiles/`, the seven command files, and the reviewed skill trees.
-   Copy each included skill's complete support files, not only `SKILL.md`.
+3. Copy `bin/`, `profiles/`, the five global commands and the reviewed skill trees.
+   Include each skill's support files. Move any local edits to `/research-report`
+   into `profiles/commands/research-report.md` and retire the old copy under
+   `agent/commands/`. Otherwise OMP will still load it in every profile.
 4. Merge the GitNexus entry from `agent/mcp.json` into local MCP configuration.
    Do not replace private connections with the public example.
 5. Review plugin changes separately. Retired packages are not uninstalled by copying
@@ -88,15 +86,57 @@ Do not remove unrelated or locally customized files. To undo a migration, stop
 OMP and restore the backed-up paths, removing newly introduced paths as needed.
 Configuration rollback does not undo external actions, model calls, or plugin installs.
 
-## Verify discovery
+## Theme and status bar
+
+A fresh installation includes the theme and status bar. Select a Nerd Font in
+your terminal so the icons and Powerline separators render correctly.
+
+To copy only the appearance into an existing installation, stop OMP and back up
+`~/.omp/agent/config.yml` and any existing theme file. Run these commands from
+the checkout root:
+
+```sh
+mkdir -p "$HOME/.omp/agent/themes"
+cp -i agent/themes/titanium-ultraviolet.json "$HOME/.omp/agent/themes/"
+```
+
+Print the appearance settings from the [shared configuration](../agent/config.yml):
+
+```sh
+bun -e '
+  const { theme, symbolPreset, composer, statusLine } =
+    Bun.YAML.parse(await Bun.file("agent/config.yml").text());
+  console.log(Bun.YAML.stringify({ theme, symbolPreset, composer, statusLine }));
+'
+```
+
+Merge the printed keys into `~/.omp/agent/config.yml` at the top level. Replace
+matching keys rather than appending duplicates. Do not overwrite the entire file.
+
+- **Theme:** `theme.dark` selects [Titanium Ultraviolet](../agent/themes/titanium-ultraviolet.json).
+  `theme.light` selects `obsidian`. To use the purple palette in both modes,
+  set both values to `titanium-ultraviolet`.
+- **Status bar:** `statusLine` uses a custom Powerline layout with embedded context.
+  `leftSegments` controls the order of the model, mode, project path, Git state,
+  usage, PR, context and cost indicators. `rightSegments` puts the session name
+  on the right. Reorder or remove entries to fit a narrower terminal.
+- **Input:** `composer` uses the band layout and shows the token rate.
+  The [compact Tersio footer](../plugins/README.md#setup-and-safety) is optional.
+  The theme and status bar do not require Tersio.
+
+Restart OMP in a Git checkout. Check the model, path and Git indicators.
+If separators appear as boxes, check the terminal font. If the purple palette
+is missing, check the active light or dark mode and the theme filename.
+
+## Verify profile selection
 
 ```sh
 ohMyPi -model=astra -type=research --inspect
 ```
 
-Check warnings and the unavailable-resource lists. Missing optional MCP servers
-are expected until you configure them. A successful inspection does not prove
-provider authentication, executable helper availability, or a live MCP connection.
+Check that `fileCommands` includes `research-report` and `unavailableCommands`
+is empty. Inspection does not start OMP, discover installed skills, authenticate
+providers or connect to MCP servers.
 
 ## Public-copy boundaries
 

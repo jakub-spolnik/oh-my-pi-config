@@ -3,5 +3,8 @@
   "private": true,
   "dependencies": {
     "@krtclcdy/tersio": "2.25.30"
+  },
+  "patchedDependencies": {
+    "@krtclcdy/tersio@2.25.30": "patches/@krtclcdy%2Ftersio@2.25.30.patch"
   }
 }
