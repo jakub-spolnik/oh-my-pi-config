@@ -100,7 +100,7 @@ provider authentication, executable helper availability, or a live MCP connectio
 
 ## Public-copy boundaries
 
-- Private MCP definitions and internal runbooks are not exported. The `allegro` profile includes public workflow summaries. Preserve any fuller local skills with the same names when updating.
+- Private MCP definitions and internal runbooks are not exported.
 - Private server selections are removed from the public profile catalog. Optional
   public/local integrations still require connection setup on the destination.
 - Existing generic public skill adaptations may differ from local company guidance.
