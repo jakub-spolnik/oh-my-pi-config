@@ -21,7 +21,7 @@ Use [Tersio instead of standalone Ponytail](../plugins/README.md) to avoid dupli
 
 | Component | Role and prerequisite |
 | --- | --- |
-| [Launcher](../bin/README.md) | Combines model and role selections. Requires Bun, installed OMP, and compatible OMP source modules. |
+| [Launcher](../bin/README.md) | Combines model and role selections. Requires Bun and the installed OMP CLI. |
 | Impeccable | Default product-interface design and accessibility guidance. |
 | Taste | Explicit Taste or art-directed marketing work. Asset searches and downloads require approval. |
 | Archify | Interactive architecture and workflow diagrams with editable source and a static preview. |

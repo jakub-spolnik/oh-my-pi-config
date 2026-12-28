@@ -1,0 +1,28 @@
+diff --git a/extensions/shared/status.ts b/extensions/shared/status.ts
+index e0899d8cd44baed6c13052cfada056144c5dccdd..339a4ccecbbdbad7e696512e4306968efbba656e 100644
+--- a/extensions/shared/status.ts
++++ b/extensions/shared/status.ts
+@@ -1,4 +1,4 @@
+-// One status string every surface renders: host footer, CLI title, dashboard banner. Nothing else formats mode state.
++// Detailed mode status for commands and dashboards; OMP's footer shows only the preset.
+ import { getSharedComboState } from './session-state.ts';
+ import { readStatusVisible } from './plugin-settings.ts';
+ import type { HostScope } from './plugin-settings.ts';
+@@ -57,11 +57,13 @@ let statusHost: HostScope | null = null;
+ export function bindStatusHost(host: HostScope): void {
+   statusHost = host;
+ }
+-// Paint the host footer bar; same text on the same UI is skipped. One key only: the combo line already names the caveman mode, and a second key renders as a second footer line.
++// Paint the host footer bar; same text on the same UI is skipped.
+ export function announceStatus(ctx: ExtensionCtx | undefined): void {
+-  const state = getSharedComboState();
+-  // Hidden clears the key; the cache is dropped so showing again repaints.
+-  const text = readStatusVisible(statusHost) ? formatStatus(state) : undefined;
++  let text: string | undefined;
++  if (readStatusVisible(statusHost)) {
++    const state = getSharedComboState();
++    text = statusHost === 'omp' ? state.level.toUpperCase() : formatStatus(state);
++  }
+   const ui = statusUi(ctx) ?? statusUi(remembered);
+   if (statusUi(ctx)) remembered = ctx;
+   if (!ui) return;

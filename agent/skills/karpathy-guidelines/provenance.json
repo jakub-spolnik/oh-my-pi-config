@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/multica-ai/andrej-karpathy-skills",
+  "source_commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+  "source_path": "skills/karpathy-guidelines/SKILL.md",
+  "source_git_blob": "6a62d0441753157ca6ca50479e490c2948033adb",
+  "reviewed_on": "2026-10-21",
+  "upstream_author_metadata": "forrestchang",
+  "inspiration": "Andrej Karpathy's observations; not an official Karpathy-authored skill",
+  "declared_license": "MIT",
+  "license_caveat": "Pinned source declares MIT but contains no standalone license or copyright notice. Verify applicable notices before further redistribution.",
+  "verdict": "Adapt selected parts",
+  "adaptations": [
+    "Resolve uncertainty from available evidence before asking a material decision through OMP's native form.",
+    "Keep Ponytail as the existing owner of minimalism guidance.",
+    "Replace unconditional test-first and verification loops with the current OMP execution and recovery policy.",
+    "Use native skill discovery and todo; exclude Claude Code and Cursor integration."
+  ],
+  "excluded": ["Claude Code plugin and marketplace", "Cursor rules", "CLAUDE.md installation", "Upstream examples and promotional links"],
+  "runtime": "Passive instructions only; no execution, hooks, telemetry, remote updates, or data transmission."
+}

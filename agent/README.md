@@ -20,10 +20,10 @@ it does not replace provider authentication or the global configuration.
 - **Delegation:** up to four subagents; task isolation is disabled, so edits can share a working tree.
 - **Memory:** per-project Mnemopi recall and retention are enabled. Launch from the intended repository.
 - **Learning:** passive learning is enabled, but `autolearn.autoContinue` is false.
-- **Models:** plain `omp` uses the base Luna mapping. `ohMyPi` supplies the selected
-  preset's complete mapping instead. Provider access is not included.
+- **Models:** plain `omp` defaults to Terra through OpenAI Codex. Its other roles
+  use Luna. `ohMyPi` replaces the full role map and defaults to Luna.
 - **Browser:** relay is enabled and may use signed-in Chrome; set `PI_BROWSER_RELAY=0` to disable it per launch.
-- **Updates:** automatic OMP updates are enabled. Internal launcher APIs may change after an update.
+- **Updates:** automatic OMP updates are enabled. Check CLI compatibility after an update.
 
 Do not copy this directory wholesale from a live installation. Auth, databases,
 sessions, memories, and caches are private runtime state. Installation-specific

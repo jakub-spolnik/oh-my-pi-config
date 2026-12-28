@@ -5,6 +5,7 @@ Portable package metadata for Tersio, GitHub, and Context7. These files do not i
 | File | Purpose |
 | --- | --- |
 | `package.json` and `bun.lock` | Tersio dependency, exact npm version, and integrity metadata |
+| `patches/` | Bun patch for Tersio 2.25.30. The OMP footer shows only the active preset. Commands and dashboards keep the full status. |
 | `omp-plugins.lock.json` | Enabled plugins and feature settings |
 | `reviewed-sources/.omp-plugin/marketplace.json` | GitHub and Context7 definitions pinned to an official marketplace commit |
 
@@ -17,6 +18,7 @@ Tersio bundles Ponytail and supplies minimal implementation and over-engineering
 - Keep authentication and machine-specific MCP connections outside this repository. Preserve existing native connection overrides.
 - Remove standalone Ponytail first with `omp plugin uninstall @dietrichgebert/ponytail` if installed. Both packages provide the same skills.
 - Install with `omp plugin install @krtclcdy/tersio@2.25.30`. Use Node.js 20.12+ for the Tersio CLI.
+- To use the compact footer, keep `patches/` beside the matching `package.json` and `bun.lock`. Run `bun install --frozen-lockfile` in that plugin directory. Installing the npm package alone does not apply the patch.
 - Check `/tersio` and `/codegraph status` after restart. Use `/codegraph off` to disable code indexing. Keep local settings and usage data outside this repository.
 - Restart OMP after plugin changes. Enabled state does not prove that a connection works.
 

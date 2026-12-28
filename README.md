@@ -17,6 +17,9 @@ roles on that model, including lightweight subagents. Explicit model overrides w
 2. Follow [installation and migration](docs/INSTALL.md).
 3. Choose a [model and profile](profiles/README.md).
 
+Already using OMP? [Set up the Titanium Ultraviolet theme and Powerline status bar](docs/INSTALL.md#theme-and-status-bar)
+without replacing your models, permissions or plugins.
+
 Find available workflows in the [quick reference](docs/README.md):
 [commands](docs/COMMANDS.md), [skills](docs/SKILLS.md), and
 [extensions and integrations](docs/EXTENSIONS.md).

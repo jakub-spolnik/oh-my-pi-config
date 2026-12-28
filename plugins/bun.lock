@@ -9,6 +9,9 @@
       },
     },
   },
+  "patchedDependencies": {
+    "@krtclcdy/tersio@2.25.30": "patches/@krtclcdy%2Ftersio@2.25.30.patch",
+  },
   "packages": {
     "@clack/core": ["@clack/core@1.6.0", "", { "dependencies": { "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^2.0.0" } }, "sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA=="],
 

@@ -14,6 +14,7 @@ task:
   prewalk: false
   enableLsp: true
   showResolvedModelBadge: true
+  softRequestBudgetNotice: true
 compaction:
   enabled: true
   midTurnEnabled: true
@@ -27,9 +28,9 @@ skills:
   enabled: true
   enableSkillCommands: true
 providers:
-  autoThinkingMaxEffort: high
+  autoThinkingMaxEffort: xhigh
 modelRoles:
-  default: github-copilot/gpt-6-luna:auto
+  default: openai-codex/gpt-6.1-terra
   smol: github-copilot/gpt-6-luna:off
   task: openai-codex/gpt-6-luna:medium
   plan: github-copilot/gpt-6-luna:high
@@ -69,8 +70,9 @@ mnemopi:
 autolearn:
   enabled: true
   autoContinue: false
+skillful: true
 edit:
-  mode: hashline
+  mode: sloppy
 security:
   enabled: true
 secrets:
@@ -100,6 +102,8 @@ statusLine:
 tui:
   textSizing: false
   tight: true
+  resizeScrollback: rebuild
+  screen: inline
 defaultThinkingLevel: auto
 modelRoleStorage: global
 personality: pragmatic
@@ -112,10 +116,29 @@ power:
   sleepPrevention: system
 github:
   enabled: true
+gitlab:
+  enabled: true
+model:
+  loopGuard:
+    enabled: true
+    checkAssistantContent: true
 todo:
   remindersMax: 5
-  eager: preferred
+  eager: default
+  midRunNudges: capped
 display:
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
+      - request.delta
   shimmer: classic
   showTokenUsage: true
   showTurnTime: true
@@ -145,3 +168,4 @@ update:
   auto: true
 browser:
   relay: true
+  relayBrowser: auto
