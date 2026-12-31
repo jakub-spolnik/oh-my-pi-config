@@ -61,13 +61,13 @@ Request specifications and ADRs in natural language. Substantial documentation i
 - Add model selectors under `models.<alias>.modelRoles`. Keep the full role map
   so native settings cannot supply a different model for an omitted role.
 - Add skill names under `global.skills` or `types.<type>.skills`.
-- Put command files in `agent/commands/`. OMP loads them globally without a profile entry.
+- Put command files in `agent/commands/`. List required names once in `global.commands`, without `/` or `.md`. Other files in that directory remain available in every profile.
 - Add MCP names only after configuring their connections privately. The public
   snapshot includes a GitNexus example and pinned GitHub/Context7 plugin metadata.
   Other selected integrations are optional and require local setup.
 
 `--inspect` prints the selected names and role settings without starting OMP.
-`fileCommands` lists Markdown files from `agent/commands/`. Inspection does not check installed skills or MCP servers.
+`fileCommands` lists Markdown files from `agent/commands/`. A required command without a file appears in `unavailableCommands` and blocks launch. Inspection does not check installed skills or MCP servers.
 
 ## Boundaries
 

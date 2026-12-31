@@ -2,7 +2,7 @@
 
 Describe the result you need in normal language. OMP uses the available skill descriptions to select relevant guidance.
 You can also name a skill explicitly. When native skill commands are enabled, use `/skill:<name>`, such as `/skill:grill-me`.
-`grill-me` is user-invoked, not an automatic interview mode.
+`grill-me`, `antialgorithm`, `lateral` and `premortem` require explicit invocation. All four are available in every profile.
 
 This catalog lists maintained definitions under `agent/skills`, plus six package-owned Ponytail skills below.
 Names come from frontmatter, not directory names. The links account for the different shadcn, Supabase, and Taste directory names.
@@ -15,6 +15,9 @@ Examples request a workflow; they do not bypass approval, execution, privacy, or
 
 | Skill | Purpose | Example request |
 | --- | --- | --- |
+| [antialgorithm](../agent/skills/antialgorithm/SKILL.md) | Find a less generic creative direction without storing history. | `/skill:antialgorithm Name this feature using the workflow it replaces.` |
+| [lateral](../agent/skills/lateral/SKILL.md) | Pick one of eight techniques to generate distinct options. | `/skill:lateral Find alternatives to adding another queue.` |
+| [premortem](../agent/skills/premortem/SKILL.md) | Anticipate failure and choose preventive actions. | `/skill:premortem Stress-test this migration plan.` |
 | [code-research](../agent/skills/code-research/SKILL.md) | Trace implementations and call flows. | “Trace how this request reaches storage.” |
 | [web-research](../agent/skills/web-research/SKILL.md) | Compare web sources and track evidence. | “Research these options using primary sources.” |
 | [research-writing](../agent/skills/research-writing/SKILL.md) | Save cited findings with `/research-report` in any profile. | “Save our findings as a local decision brief.” |

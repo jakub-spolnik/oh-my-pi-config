@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/danium/lateral-thinking",
+  "commit": "bde713dcbb9b2dab53cbca900b057db1fc46f398",
+  "source_files": [
+    "skills/analogy/SKILL.md",
+    "skills/concept-fan/SKILL.md",
+    "skills/inversion/SKILL.md",
+    "skills/lateral/SKILL.md",
+    "skills/provocation/SKILL.md",
+    "skills/random-stimulus/SKILL.md",
+    "skills/scamper/SKILL.md",
+    "skills/six-hats/SKILL.md",
+    "skills/worst-idea/SKILL.md"
+  ],
+  "license": "MIT",
+  "adaptation": "Condenses the router and eight techniques into one opt-in skill. No sibling skills, social posting, external tools or mandatory follow-up menus."
+}

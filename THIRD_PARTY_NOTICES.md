@@ -92,6 +92,14 @@ License: MIT.
 
 The local skill points to the floating `main` branch. It does not record an immutable source revision.
 
+## Opt-in creative and decision skills
+
+These Markdown adaptations retain the upstream MIT licenses. Each skill includes a `provenance.json` with the source files and changes.
+
+- [antialgorithm](https://github.com/mankidev/antialgorithm/tree/71e13cd50228f9191d941e969ed5cb4b3f952224) — [Copyright (c) 2026 mankidev](agent/skills/antialgorithm/LICENSE)
+- [lateral](https://github.com/danium/lateral-thinking/tree/bde713dcbb9b2dab53cbca900b057db1fc46f398) — [Copyright (c) 2026 danium](agent/skills/lateral/LICENSE)
+- [premortem](https://github.com/human-avatar/skills-for-humanity/tree/a30df8b67698ccb03ef5e35d68c2eddc5321ad3f) — [Copyright (c) 2026 Finn Fitzsimons](agent/skills/premortem/LICENSE)
+
 ## Remaining skills
 
 Several existing skills were created or merged locally and do not contain complete provenance metadata. Their inclusion in a setup snapshot does not establish a blanket license grant or resolve missing upstream notices. Preserve all available source metadata and verify applicable rights before redistributing those files further.

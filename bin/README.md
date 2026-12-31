@@ -21,10 +21,10 @@ Run these examples from the setup root. If you create an `ohMyPi` executable lin
 
 The launcher combines global and profile-specific skills and MCP names.
 OMP loads all five [commands](../docs/COMMANDS.md) from `agent/commands/`
-globally. No profile adds its own commands.
+globally. The launcher checks `global.commands` against this folder before launch.
+Additional Markdown commands need no profile entry.
 
 Each launch uses temporary settings and a status extension. The launcher removes these temporary files on exit. Plain `omp` does not apply this launcher's role filtering.
-
 `--inspect` prints the plan and lists command files without starting OMP.
 It does not check installed skills, MCP connections or provider access.
 `--cwd` selects the project; `--config` adds a settings overlay. Use `--` before a prompt that resembles an option.

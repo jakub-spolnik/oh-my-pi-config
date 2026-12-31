@@ -149,11 +149,19 @@ Project and plugin commands remain native. This isn't a permission boundary.
   if (typeof plan.modelRoles?.default !== "string" || !plan.modelRoles.default) {
     throw new Error(`Missing default model for '${model}'`);
   }
+  const requiredCommands = manifest.global.commands;
+  if (!Array.isArray(requiredCommands) || !requiredCommands.every(name => typeof name === "string" && /^[a-z0-9][a-z0-9-]*$/.test(name))) {
+    throw new Error("global.commands must be a list of command names without extensions");
+  }
+  const commands = statSync(globalCommands, { throwIfNoEntry: false })?.isDirectory()
+    ? Array.from(new Bun.Glob("*.md").scanSync({ cwd: globalCommands }), file => file.slice(0, -3)).sort()
+    : [];
+  const unavailableCommands = requiredCommands.filter(name => !commands.includes(name));
   if (options.inspect) {
-    const commands = Array.from(new Bun.Glob("*.md").scanSync({ cwd: globalCommands }), file => file.slice(0, -3)).sort();
-    console.log(JSON.stringify({ ...plan, commands, fileCommands: commands, unavailableCommands: [] }, null, 2));
+    console.log(JSON.stringify({ ...plan, commands, fileCommands: commands, unavailableCommands }, null, 2));
     return;
   }
+  if (unavailableCommands.length) throw new Error(`Missing command files: ${unavailableCommands.join(", ")}`);
   await launch(options, plan);
 }
 

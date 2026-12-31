@@ -61,8 +61,9 @@ ln -s "$HOME/.omp/bin/ohMyPi.mjs" "$HOME/.local/bin/ohMyPi"
 3. Update `bin/`, `profiles/`, the five files in `agent/commands/` and the reviewed
    skill trees with their support files. Merge local edits from
    `profiles/commands/research-report.md` into `agent/commands/research-report.md`
-   before retiring the old copy. Remove global and per-profile command lists from
-   `profiles.yml`. Keep `research-writing` in `global.skills`.
+   before retiring the old copy. List the five required commands once under
+   `global.commands` in `profiles.yml`. Remove per-profile command lists and keep
+   `research-writing` in `global.skills`.
 4. Merge the GitNexus entry from `agent/mcp.json` into local MCP configuration.
    Do not replace private connections with the public example.
 5. Review plugin changes separately. Retired packages are not uninstalled by copying

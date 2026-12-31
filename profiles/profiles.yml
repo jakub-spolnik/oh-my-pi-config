@@ -1,4 +1,4 @@
-# Single source for ohMyPi model settings, skills, and MCP servers.
+# Shared model settings, required commands, skills, and MCP servers.
 # Every type receives global skill and MCP server lists plus its own. Duplicates are removed.
 defaults:
   model: luna
@@ -134,9 +134,18 @@ models:
       tiny: "lm-studio/qwen4-35b-a3b-uncensored"
 
 global:
+  commands:
+    - pr-review
+    - pr-comments
+    - learn
+    - developer-docs
+    - research-report
   skills:
     - i-have-adhd
     - grill-me
+    - antialgorithm
+    - lateral
+    - premortem
     - clear-writing
     - stop-slop
     - simple-english
