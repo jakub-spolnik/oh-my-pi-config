@@ -39,6 +39,10 @@ ohMyPi -model=sol-github -type=backend
 ohMyPi -model=astra-github -type=research
 ```
 
+`-model=local` is a [limited launcher mode](../bin/README.md#limited-lm-studio-mode),
+not a separate preset. It uses the `f2p` model without profile skills, commands
+or MCP servers.
+
 ## Profiles
 
 | Type | Intended work |
