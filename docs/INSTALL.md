@@ -58,10 +58,11 @@ ln -s "$HOME/.omp/bin/ohMyPi.mjs" "$HOME/.local/bin/ohMyPi"
    Backups may contain credentials and session data; never commit them.
 2. Compare the current configuration with this checkout. Merge `agent/config.yml`
    and rule files deliberately; do not overwrite unrelated preferences.
-3. Copy `bin/`, `profiles/`, the five global commands and the reviewed skill trees.
-   Include each skill's support files. Move any local edits to `/research-report`
-   into `profiles/commands/research-report.md` and retire the old copy under
-   `agent/commands/`. Otherwise OMP will still load it in every profile.
+3. Update `bin/`, `profiles/`, the five files in `agent/commands/` and the reviewed
+   skill trees with their support files. Merge local edits from
+   `profiles/commands/research-report.md` into `agent/commands/research-report.md`
+   before retiring the old copy. Keep `research-report` in `global.commands` and
+   `research-writing` in `global.skills`, not in the research profile's lists.
 4. Merge the GitNexus entry from `agent/mcp.json` into local MCP configuration.
    Do not replace private connections with the public example.
 5. Review plugin changes separately. Retired packages are not uninstalled by copying
@@ -75,6 +76,12 @@ from the installed setup if they still contain the repository's retired versions
 
 - `profiles/f2p.yml`, `p2w.yml`, `p2w-codex.yml`, and `p2w-codex-max.yml`:
   replaced by `profiles/profiles.yml` through `ohMyPi`.
+- `profiles/commands/research-report.md`: now global. Remove the old directory
+  only if it is empty.
+- `agent/commands/arena.md`: retired. OMP still loads old files in `agent/commands/`.
+- Retired skill directories: compare the previous snapshot's `agent/skills/`
+  with this checkout. Copying over an installation leaves retired skills and
+  obsolete support files in place. Reconcile local changes before removing them.
 - `agent/commands/self-review.md`: replaced by `/pr-review` without an argument.
 - `agent/commands/create-skill.md`: no longer selected; request skill authoring explicitly.
 - `agent/behavior-control/config.json` and `plugins/quotas.json`: retired plugin preferences.
@@ -82,6 +89,8 @@ from the installed setup if they still contain the repository's retired versions
   `agent/skills/service-documentation/`. Reconcile any local edits before removing
   the old copy; do not leave duplicate skill entrypoints.
 
+Replace `-type=ux` and `-type=pm` in aliases and scripts. Choose `frontend` for
+interface work, `research` for analysis, or `backend` for service work.
 Do not remove unrelated or locally customized files. To undo a migration, stop
 OMP and restore the backed-up paths, removing newly introduced paths as needed.
 Configuration rollback does not undo external actions, model calls, or plugin installs.
@@ -132,11 +141,13 @@ is missing, check the active light or dark mode and the theme filename.
 
 ```sh
 ohMyPi -model=astra -type=research --inspect
+ohMyPi -model=luna -type=backend --inspect
 ```
 
-Check that `fileCommands` includes `research-report` and `unavailableCommands`
-is empty. Inspection does not start OMP, discover installed skills, authenticate
-providers or connect to MCP servers.
+Both profiles should list the same [five commands](COMMANDS.md) in `fileCommands`,
+including `research-report`, and include `research-writing` in `skills`.
+`unavailableCommands` should be empty. Inspection does not start OMP, discover
+installed skills, authenticate providers or connect to MCP servers.
 
 ## Public-copy boundaries
 

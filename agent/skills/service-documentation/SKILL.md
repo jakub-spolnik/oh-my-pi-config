@@ -28,11 +28,11 @@ For new-site configuration, media/API patterns and optional deployment, read [re
 
 For handbook diagrams/charts, read [references/media.md](references/media.md) for source/export ownership, chart integrity, privacy, accessibility and host verification.
 
-- New handbook process/architecture diagrams: default to `skill://archify` and its installed adapter. Preserve an established repository convention. Keep editable JSON, interactive HTML, PNG preview and an adjacent searchable explanation. Link standalone HTML first; embed only when it improves the reader task and the actual host permits it. Preserve keyboard access and static fallback. Ordinary small inline explanations can stay native Mermaid/SVG.
+- New handbook process/architecture diagrams: default to `skill://archify` and its installed adapter. Preserve an established repository convention. Keep editable JSON, interactive HTML and an adjacent searchable explanation. Link standalone HTML first; embed only when it improves the reader task and the actual host permits it. Preserve keyboard access and static fallback. Ordinary small inline explanations can stay native Mermaid/SVG.
 - Charts: distinguish qualitative judgments from measurements. Use a table or lightweight labelled plot where sufficient; measured charts retain data provenance, units, transformations and an accessible table. No new chart runtime is admitted by this skill.
 - UI procedure: existing browser capture against authorized local/demo data. Keep the capture scenario and service revision; a screenshot mask does not redact a trace or video.
-- Motion/video: require an explicit user request for handbook animation or video. If requested, read `skill://hyperframes` for video or `skill://archify` for trace motion. Keep editable sources and complete static explanations with generated artifacts. Existing no-video rules win. No autoplay; narration requires reviewed captions and transcript, not an unapproved TTS service.
-- Include media with page-relative URLs that work under both local hosting and a GitHub project subpath. Surround iframe/API content with searchable prose; do not assume the portal search indexes iframe internals. Generated HTML/PNG/MP4 are derivatives, not the only editable sources.
+- Motion/video: require an explicit user request for handbook animation or video. For requested trace motion, read `skill://archify`. Keep editable sources and complete static explanations with generated artifacts. Existing no-video rules win. No autoplay; narration requires reviewed captions and transcript, not an unapproved TTS service.
+- Include media with page-relative URLs that work under both local hosting and a GitHub project subpath. Surround iframe/API content with searchable prose; do not assume the portal search indexes iframe internals. Keep editable diagram sources alongside generated HTML.
 
 ## Local preview and optional publication
 
@@ -42,6 +42,6 @@ The [GitHub Pages workflow](templates/github-pages.yml.example) is inert referen
 
 ## Verify and deliver
 
-Perform one final correctness review, then the narrow authorized check under OMP's shared execution policy. Verify the actual delivered surface, not just a successful build: navigation/search, source/example accuracy, keyboard operation, diagram/media controls, static fallbacks, asset URLs under the intended base path, and absence of unintended remote requests or secrets. Include API sandbox behavior only when that feature is authorized. For source/documented-contract differences use `skill://spec-to-code-compliance` within its read-only scope.
+Perform one final correctness review, then the narrow authorized check under OMP's shared execution policy. Verify the actual delivered surface, not just a successful build: navigation/search, source/example accuracy, keyboard operation, diagram/media controls, static fallbacks, asset URLs under the intended base path, and absence of unintended remote requests or secrets. Include API sandbox behavior only when that feature is authorized. Compare documented contracts with the implementation without editing either during the review.
 
 Deliver the site source, local start/build instructions, generated output when requested, and editable media sources. Separate checks actually exercised from unverified accessibility/offline/hosting claims. Existing global approval, supply-chain and bounded-recovery rules remain authoritative; neither the templates nor upstream commands grant extra permission.

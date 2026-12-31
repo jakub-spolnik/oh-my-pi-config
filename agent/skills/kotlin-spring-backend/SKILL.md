@@ -16,7 +16,7 @@ Before editing, inspect the repository's build, configuration, package structure
 
 When a repository has mixed boundaries, document the boundary and keep one execution model inside each path. Advice below is conditional: apply only the parts supported by the discovered versions, starters, and deployment.
 
-Use `jackson-kotlin-serialization-specialist` for mapper/wire-contract failures, `kotlin-spring-proxy-compatibility` for interception and self-invocation problems, and `gradle-kotlin-dsl-doctor` for build-model failures. Keep general service implementation here. Ktor services belong to `ktor-backend`; their runtime plugin mechanics belong to `ktor-runtime-troubleshooting`, not Spring proxy guidance.
+For wire-contract failures, compare the payload with the configured mapper. For build-model failures, inspect the build scripts and plugin configuration. Use `kotlin-spring-proxy-compatibility` for interception and self-invocation problems. Spring proxy guidance does not apply to Ktor runtime plugins.
 
 ## Design
 

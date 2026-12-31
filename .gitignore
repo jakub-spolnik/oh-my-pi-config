@@ -14,9 +14,6 @@
 /profiles/*
 !/profiles/profiles.yml
 !/profiles/README.md
-!/profiles/commands/
-/profiles/commands/*
-!/profiles/commands/research-report.md
 
 !/agent/
 /agent/*
@@ -34,10 +31,9 @@
 !/agent/commands/pr-comments.md
 !/agent/commands/learn.md
 !/agent/commands/developer-docs.md
-!/agent/commands/arena.md
+!/agent/commands/research-report.md
 !/agent/skills/
 !/agent/skills/**
-
 !/plugins/
 /plugins/*
 !/plugins/package.json

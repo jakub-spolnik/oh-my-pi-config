@@ -28,7 +28,7 @@ Use an existing compiler-plugin convention when missing openness is the cause. I
 
 Inspect combined retry/transaction/cache/security advisor ordering when relevant. An async method does not inherit all thread-local state by magic. Configuration method calls behave differently with `proxyBeanMethods = false`; preserve the intended bean lifecycle rather than treating that setting as cosmetic. Transactional event listeners require the configured transaction phase and fallback semantics.
 
-Use `kotlin-spring-backend` for service, validation and transaction design; use `gradle-kotlin-dsl-doctor` only when build wiring is the cause. Do not add persistence-framework guidance or migration work to this diagnosis. Ktor route/plugin lifecycle is a different mechanism, handled by `ktor-runtime-troubleshooting`.
+Use `kotlin-spring-backend` for service, validation and transaction design. Change Gradle wiring only when it causes the failure. Do not add persistence-framework guidance or migration work to this diagnosis. Ktor route/plugin lifecycle is a different mechanism.
 
 ## Evidence and verification
 

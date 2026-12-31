@@ -43,28 +43,26 @@ ohMyPi -model=astra-github -type=research
 
 | Type | Intended work |
 | --- | --- |
-| `backend` | Kotlin, Spring, Ktor, APIs, Gradle, and databases |
+| `backend` | Kotlin, Spring, APIs, PostgreSQL, and observability |
 | `frontend` | TypeScript, React, browser behavior, and interface implementation |
-| `ux` | Product design, accessibility, and design tooling |
-| `pm` | Requirements, customer evidence, and economics |
 | `research` | Cited research, technical documentation, specifications, ADRs, handbook design, media analysis, and authorized reverse engineering |
 
-Each type receives `global.skills`, `global.commands`, and `global.mcpServers`,
-then adds its own lists. Duplicate names are removed. Model and type are independent.
-See [commands](../docs/COMMANDS.md) for workflow behavior and availability.
+Each type adds its own skills and MCP servers to the global lists. Duplicate names
+are removed. Model and type are independent. All profiles share the same
+[five commands](../docs/COMMANDS.md), including `/research-report` and its
+global `research-writing` skill.
 
-Research adds `documentation-review`, `tutorial-authoring`, `feature-design`, `software-architecture`, `spec-to-code-compliance`, `writing-for-agents`, `skill-creator`, and `impeccable` for the complete authoring workflow. `/developer-docs` uses the review specialist for audit/improve and tutorial authoring for hands-on learner journeys. It already inherits prose guidance, Archify, HyperFrames, service-documentation and `/developer-docs`, plus the configured public MCP selections. No new MCP connection or command is installed by choosing this profile.
+Research adds `documentation-review`, `feature-design`, `software-architecture`, `writing-for-agents`, `skill-creator`, and `impeccable` for authoring. `/developer-docs` uses the review specialist for audits and improvements. Research inherits prose guidance, Archify, `service-documentation` and `/developer-docs`. Choosing this profile does not install an MCP connection or command.
 
-Request specifications and ADRs in natural language. Substantial documentation is layered and thorough; specifications cover behavior plus necessary design, with execution plans separate. New handbooks default to still Archify process/architecture diagrams unless the repository has another convention. Handbook animation/video requires an explicit request. Follow the [skill guide](../docs/SKILLS.md#documentation-and-agent-guidance) for ownership and supporting references. Update affected documentation with relevant changes and invoke audits when needed; no background checker or CI is added.
+Request specifications and ADRs in natural language. Substantial documentation is layered and thorough; specifications cover behavior plus necessary design, with execution plans separate. New handbooks default to standalone interactive HTML diagrams from Archify unless the repository has another convention. Follow the [skill guide](../docs/SKILLS.md#documentation-and-agent-guidance) for ownership and supporting references. Update affected documentation with relevant changes and invoke audits when needed; no background checker or CI is added.
 
 ## Editing the catalog
 
 - Add model selectors under `models.<alias>.modelRoles`. Keep the full role map
   so native settings cannot supply a different model for an omitted role.
 - Add skill names under `global.skills` or `types.<type>.skills`.
-- Put global commands in `agent/commands/` and list them in `global.commands`.
-  Put profile-only commands in `profiles/commands/` and list them under each
-  applicable `types.<type>.commands`. Files in `agent/commands/` load globally.
+- Put commands in `agent/commands/` and list them in `global.commands`.
+  OMP loads these files globally. This catalog has no profile-only commands.
 - Add MCP names only after configuring their connections privately. The public
   snapshot includes a GitNexus example and pinned GitHub/Context7 plugin metadata.
   Other selected integrations are optional and require local setup.
@@ -75,7 +73,7 @@ list blocks launch. Inspection does not check installed skills or MCP servers.
 
 ## Boundaries
 
-The launcher adds a temporary settings overlay, status label and profile commands.
+The launcher adds a temporary settings overlay and status label.
 It passes skill and MCP names to OMP. Project, built-in and plugin commands
 remain available. Profile selection is not a sandbox.
 

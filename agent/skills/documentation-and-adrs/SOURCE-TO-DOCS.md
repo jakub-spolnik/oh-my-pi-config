@@ -59,9 +59,9 @@ Advance a review baseline only for coverage actually inspected. If the repositor
 
 ## 5. Use the installed stack, not another wiki platform
 
-Use `documentation-and-adrs` for durable explanations, significance-based ADR handling and evidence distinctions. Use `domain-modeling` when terminology needs resolution, `software-architecture` for necessary boundary analysis, and `spec-to-code-compliance` for documented-promise conflicts. Proposed specifications belong to `feature-design`, not inferred current-system docs.
+Use `documentation-and-adrs` for durable explanations, significance-based ADR handling and evidence distinctions. Use `domain-modeling` when terminology needs resolution and `software-architecture` for necessary boundary analysis. When a documented promise conflicts with implementation, report both sources and the discrepancy. Proposed specifications belong to `feature-design`, not inferred current-system docs.
 
-Use `service-documentation` for an existing or requested portal and its Archify-first handbook policy. Keep complete searchable text, editable diagram sources, static previews and chart provenance; handbook motion/video requires an explicit request. Improve substantial portal usability with Impeccable, not a new UI framework by default.
+Use `service-documentation` for an existing or requested portal and its Archify-first handbook policy. Keep complete searchable text and chart provenance. Link directly to standalone interactive HTML diagrams. Improve substantial portal usability with Impeccable, not a new UI framework by default.
 
 Keep generated API references with their current owner. Reuse an existing OpenAPI/AsyncAPI artifact, Dokka reference, or test-generated HTTP snippets when present and relevant. A missing reference generator is a separately reviewed adoption decision, not permission to add dependencies, run application tests or manufacture a schema from guesses. Distinguish schema fields from actual handler/consumer behavior.
 

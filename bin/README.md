@@ -19,9 +19,9 @@ Run these examples from the setup root. If you create an `ohMyPi` executable lin
 
 ## Behavior
 
-The launcher combines global and profile-specific skills, commands and MCP names.
-OMP loads `agent/commands/` globally. The launcher copies selected files from
-`profiles/commands/` into a temporary extension for that session.
+The launcher combines global and profile-specific skills and MCP names.
+OMP loads all five [commands](../docs/COMMANDS.md) from `agent/commands/`
+globally. No profile adds its own commands.
 
 Each launch uses temporary settings and a status extension. The launcher removes these temporary files on exit. Plain `omp` does not apply this launcher's role filtering.
 
@@ -31,7 +31,7 @@ It does not check installed skills, MCP connections or provider access.
 
 Browser relay is enabled by default and may operate your signed-in Chrome session.
 Set `PI_BROWSER_RELAY=0 ohMyPi ...` to disable it for a launch. This is separate
-from skill, command, and MCP filtering.
+from skill and MCP filtering.
 
 ## Limits
 
