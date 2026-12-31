@@ -11,6 +11,9 @@ Models: `luna`, `astra`, `sol`, `terra`, their `-github` variants, and `f2p`. Pr
 `backend`, `frontend`, and `research`. Each model preset keeps all configured
 roles on that model, including lightweight subagents. Explicit model overrides win.
 
+For a short task with the `f2p` model and no profile resources, use
+[limited LM Studio mode](bin/README.md#limited-lm-studio-mode): `ohMyPi -model=local`.
+
 ## Start here
 
 1. Read the safety notes below.

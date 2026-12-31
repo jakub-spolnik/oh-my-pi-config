@@ -33,6 +33,32 @@ Browser relay is enabled by default and may operate your signed-in Chrome sessio
 Set `PI_BROWSER_RELAY=0 ohMyPi ...` to disable it for a launch. This is separate
 from skill and MCP filtering.
 
+## Limited LM Studio mode
+
+Use `-model=local` for a short task without the usual profile resources.
+Use `-model=f2p` instead if you need your normal skills, commands and MCP servers.
+
+Start LM Studio at `http://127.0.0.1:1234` without authentication and load
+the model named by `models.f2p.modelRoles.default` in `profiles/profiles.yml`.
+The launcher reads the loaded instance's context length from `/api/v1/models`.
+If it cannot find the instance or its context length, it stops before starting OMP.
+
+```sh
+ohMyPi -model=local --inspect
+ohMyPi -model=local -p "Summarize the README"
+```
+
+`--inspect` prints the plan without contacting LM Studio. Omit `-p` to work
+interactively. Local mode accepts one optional prompt and no extra `--config`.
+It validates the profile name but does not load its resources.
+
+The launcher uses a temporary agent directory and disables sessions, memory,
+project rules, context files and normal extensions. The guard allows `read`,
+`grep`, `glob` and `edit` for up to 20 calls or five minutes per task. It can stop
+earlier on repeated work or if the initial prompt estimate exceeds half the
+context window. **This is not a sandbox.** The model can edit files, and the
+process inherits your environment. Use a trusted project and a loopback-only server.
+
 ## Limits
 
 Filtering is not a security sandbox. Built-in, project and plugin commands remain

@@ -9,6 +9,7 @@
 !/bin/
 /bin/*
 !/bin/ohMyPi.mjs
+!/bin/local.mjs
 !/bin/README.md
 !/profiles/
 /profiles/*

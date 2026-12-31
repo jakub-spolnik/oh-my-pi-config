@@ -77,6 +77,16 @@ async function launch(options, plan) {
   process.on("SIGINT", onInterrupt);
   process.on("SIGTERM", onTerminate);
   try {
+    if (plan.model === "local") {
+      const { localArgs } = await import("./local.mjs");
+      const args = await localArgs(temp, plan, options.forwarded);
+      child = Bun.spawn([omp, "--cwd", options.cwd, ...args], {
+        env: { ...process.env, PI_CODING_AGENT_DIR: temp },
+        stdin: "inherit", stdout: "inherit", stderr: "inherit",
+      });
+      process.exitCode = await child.exited;
+      return;
+    }
     const overlay = join(temp, "config.yml");
     await Bun.write(overlay, Bun.YAML.stringify({ ...plan.modelSettings, modelRoles: plan.modelRoles }));
     await Bun.write(join(temp, "index.js"), `export default function (pi) {
@@ -114,7 +124,7 @@ async function main() {
   if (options.help) {
     console.log(`Usage: ohMyPi [-model=${manifest.defaults.model}] [-type=${manifest.defaults.type}] [OMP options] [prompt]
 
-Models: ${Object.keys(manifest.models).join(", ")}
+Models: ${Object.keys(manifest.models).join(", ")}, local (limited LM Studio mode, optional -p prompt)
 Profiles: ${Object.keys(manifest.types).join(", ")}
 -model/--model and -type/--type accept either =value or a separate value.
 --cwd sets the project; --config adds an OMP overlay. Use -- before option-like prompts.
@@ -137,6 +147,15 @@ Project and plugin commands remain native. This isn't a permission boundary.
   }
   const { model, type } = options;
   const selected = select(manifest.types, type, "profile");
+  if (model === "local") {
+    if (options.configs.length) throw new Error("local does not accept additional config files");
+    const plan = {
+      model, cwd: options.cwd, modelRoles: manifest.models.f2p.modelRoles,
+      tools: ["read", "grep", "glob", "edit"], skills: [], mcpServers: [],
+    };
+    if (options.inspect) return console.log(JSON.stringify(plan, null, 2));
+    return launch(options, plan);
+  }
   const modelProfile = select(manifest.models, model, "model");
   const skills = resourceNames(manifest.global, selected, "skills");
   const mcpServers = resourceNames(manifest.global, selected, "mcpServers");
