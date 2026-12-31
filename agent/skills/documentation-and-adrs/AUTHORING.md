@@ -39,7 +39,7 @@ Use the repository's existing evidence convention. When none exists, distinguish
 
 Source-link consequential claims to actual paths/symbols or verified revision permalinks. Record the inspected revision or working-tree scope using repository conventions. Never invent line anchors or infer historical intent from a recurring code pattern. Keep answer-changing limitations beside the affected claim, not only on a distant caveats page.
 
-When sources disagree, describe the discrepancy and its consequence. Do not rewrite an intended contract to excuse a defect, or rewrite an accepted ADR to pretend the current code was always the decision. Use `spec-to-code-compliance` for a requested or necessary bounded comparison; it does not authorize application fixes.
+When sources disagree, describe the discrepancy and its consequence. Do not rewrite an intended contract to excuse a defect, or rewrite an accepted ADR to pretend the current code was always the decision. Compare only the requirements and implementation paths in scope. A comparison does not authorize application fixes.
 
 ## Maintain and verify
 

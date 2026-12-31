@@ -7,8 +7,6 @@ description: "Create local, standalone interactive architecture, sequence, workf
 
 Use this skill for requested exploration and, through `service-documentation`, as the default process/architecture diagram workflow for new service handbooks without an established convention. Do not migrate existing diagrams merely for uniformity. Ordinary small explanations stay native Mermaid/SVG. A request such as “make this architecture explorable” activates Archify without a slash command. For handbook delivery, read [the media contract](../service-documentation/references/media.md).
 
-Before approved execution, prepare the locked sibling HyperFrames runtime and set `CHROME_PATH` to an approved absolute Chromium executable path. Installed dependencies and browsers are not included in this public snapshot. Missing prerequisites require separate installation approval.
-
 ## Author and deliver
 
 1. Inspect the relevant implementation and evidence before describing repository behavior. Distinguish observed facts, source-backed relationships, assumptions, and unknowns. Do not portray authored reachability as measured runtime behavior.
@@ -20,10 +18,10 @@ Before approved execution, prepare the locked sibling HyperFrames runtime and se
 node $HOME/.omp/agent/skills/archify/generate.mjs architecture /absolute/path/system.json /absolute/path/system.html
 ```
 
-This invokes the pinned renderer and writes standalone interactive HTML, a reduced-motion PNG preview, and a Markdown thumbnail link. JSON stays the only authored diagram source. The preview uses the installed HyperFrames runtime's Puppeteer dependency and the existing Chromium executable. No browser download occurs. Give the user links to the Markdown, HTML, preview, and JSON.
+The pinned renderer writes one standalone interactive HTML file. Keep the JSON as the editable source.
 
-5. Put evidence citations and explicitly labelled assumptions beside the diagram in the requested documentation. The adapter's Markdown is a link fragment, not a substitute for the explanation.
-6. When interaction or export verification is authorized, open the actual standalone or embedded delivery. Exercise keyboard navigation, focus/search, theme switching, and **Export → SVG** or PNG. Check complete exports and unclipped previews. Update editable source, generated derivatives, adjacent explanation and affected links together; never change generated meaning independently. Report actual checks only and follow the shared bounded execution policy, not upstream repair loops.
+5. Put evidence citations and explicitly labelled assumptions beside the diagram in the requested documentation.
+6. When interaction or export verification is authorized, open the actual standalone or embedded delivery. Exercise keyboard navigation, focus/search, theme switching, and **Export → SVG** or PNG. Check complete exports and an unclipped diagram. Update editable source, generated HTML, adjacent explanation and affected links together; never change generated meaning independently. Report actual checks only and follow the shared bounded execution policy, not upstream repair loops.
 
 For rendering without a preview:
 
@@ -36,10 +34,6 @@ The HTML works from a local file. If live source editing is requested, use the b
 ```sh
 ARCHIFY_UPDATE_CHECK_DISABLED=1 node $HOME/.omp/agent/skills/archify/bin/archify.mjs preview sequence source.json diagram.html --no-open
 ```
-
-## Optional video
-
-For handbooks, motion and video require an explicit request; the availability of HyperFrames is not permission to add playback. For separately requested video or non-handbook use, read `hyperframes/SKILL.md` and follow its scope and approval boundaries. Preserve complete still/text alternatives. Do not add decorative video or duplicate a sufficient diagram. Archify trace motion remains explicitly opt-in.
 
 ## Boundaries
 

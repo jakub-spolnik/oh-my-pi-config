@@ -70,20 +70,6 @@ Copyright (c) 2026 AminBlg.
 
 License: MIT. The skill contains the source attribution and MIT permission notice.
 
-## Infrastructure review
-
-File: `agent/skills/infrastructure-review/SKILL.md`
-
-Adapted sources:
-
-- Srobroek OMP infrastructure rules: <https://github.com/srobroek/omp-plugins/tree/8427f2098ec7b8d62245f16f4c9d7bdc22d05d75/infrastructure> — Apache-2.0.
-- HashiCorp agent skills: <https://github.com/hashicorp/agent-skills/tree/326846817128fd1d052d25fbfded490ce2c5886e> — MPL-2.0.
-- FluxCD agent skills: <https://github.com/fluxcd/agent-skills/tree/e7e95ef1648a72f5276db6f98b799c5974ea846f> — Apache-2.0.
-- Kubernetes documentation: <https://kubernetes.io/docs/>.
-- HashiCorp Terraform documentation: <https://developer.hashicorp.com/terraform/docs>.
-
-MPL-2.0 can impose file-level source and notice duties. Review those duties before public redistribution.
-
 ## Observability engineering
 
 File: `agent/skills/observability-engineering/SKILL.md`
@@ -93,19 +79,6 @@ Adapted sources:
 - Grafana agent skills: <https://github.com/grafana/skills/tree/51d33e71e191b409bbd25fc7be2684c610d18166> — Apache-2.0.
 - OpenTelemetry documentation: <https://opentelemetry.io/docs/>.
 - Prometheus documentation: <https://prometheus.io/docs/>.
-
-## External supply-chain review
-
-File: `agent/skills/external-supply-chain-review/SKILL.md`
-
-Adapted sources:
-
-- NVIDIA SkillSpector: <https://github.com/NVIDIA/SkillSpector/tree/1b875933a666b627c3ed1b695f066a21a6773dc4> — Apache-2.0.
-- Trail of Bits skills: <https://github.com/trailofbits/skills/tree/d1f1575cff97816e5cc08af66cd2506099c681d3> — CC BY-SA 4.0.
-- Vibe Skills: <https://github.com/foryourhealth111-pixel/Vibe-Skills/tree/eace1927e5cd7aed57501f81b5ef57ed3ea7008d> — Apache-2.0.
-- Testzugang OMP plugins: <https://github.com/testzugang/omp-plugins/tree/417b40455f93da9c5c88dff36ba40cc4bb120a51> — MIT.
-
-The Trail of Bits source uses CC BY-SA 4.0. Public adaptations can require attribution, a modification notice, and ShareAlike terms.
 
 ## Simplify
 
@@ -118,6 +91,14 @@ Copyright 2025 Addy Osmani.
 License: MIT.
 
 The local skill points to the floating `main` branch. It does not record an immutable source revision.
+
+## Opt-in creative and decision skills
+
+These Markdown adaptations retain the upstream MIT licenses. Each skill includes a `provenance.json` with the source files and changes.
+
+- [antialgorithm](https://github.com/mankidev/antialgorithm/tree/71e13cd50228f9191d941e969ed5cb4b3f952224) — [Copyright (c) 2026 mankidev](agent/skills/antialgorithm/LICENSE)
+- [lateral](https://github.com/danium/lateral-thinking/tree/bde713dcbb9b2dab53cbca900b057db1fc46f398) — [Copyright (c) 2026 danium](agent/skills/lateral/LICENSE)
+- [premortem](https://github.com/human-avatar/skills-for-humanity/tree/a30df8b67698ccb03ef5e35d68c2eddc5321ad3f) — [Copyright (c) 2026 Finn Fitzsimons](agent/skills/premortem/LICENSE)
 
 ## Remaining skills
 
@@ -133,10 +114,9 @@ The following skills retain their source revisions and redistribution notices in
 | `stop-slop` | hardikpandya/stop-slop, `8da1f030185bdfe8471220585162991eaeb970e9` | MIT |
 | `lesson-learned` | softaworks/agent-toolkit, `3027f20f3181758385a1bb8c022d4041dfb4de84` | MIT |
 | `deprecation-and-migration` | addyosmani/agent-skills, `1401c8b8030e023baeebb31781a6653fe8e93026` | MIT |
-| `spec-to-code-compliance` | trailofbits/skills, `d1f1575cff97816e5cc08af66cd2506099c681d3` | CC BY-SA 4.0 |
 | `skill-creator` | anthropics/skills, `9d630808e4add0a7146de4af9384155d5dee350a` | Apache-2.0 |
 
-These are modified OMP adaptations; their provenance files describe the modifications. `spec-to-code-compliance` retains Trail of Bits attribution, its license URL, and ShareAlike terms. `skill-creator` retains its supporting scripts, references, `LICENSE.txt`, and `NOTICE.txt`; its execution remains subject to OMP approval policy.
+These are modified OMP adaptations; their provenance files describe the modifications. `skill-creator` retains its supporting scripts, references, `LICENSE.txt`, and `NOTICE.txt`; its execution remains subject to OMP approval policy.
 
 
 ## Documentation and ADRs
@@ -187,7 +167,7 @@ This refresh includes the installed generic skill references, templates, images,
 
 - `writing-for-agents` retains Matt Pocock's MIT license and source revision `c55ee46073ed923f86ce59a5eb3b6d895095d1b7`, plus the additional Softaworks attribution recorded in its provenance.
 - React, Supabase, and shadcn support files retain their embedded authorship and source links. Their existing provenance limitations are not resolved by this snapshot.
-- The public export omits organization-specific skills and runtime state. Home-relative paths replace workstation paths; Chromium adapters require an explicitly selected `CHROME_PATH`. Historical acceptance evidence in provenance is not verification of this export.
+- The public export omits organization-specific skills and runtime state. Home-relative paths replace workstation paths. Taste's browser inspection instructions use an approved `CHROME_PATH`. Historical acceptance evidence in provenance is not verification of this export.
 
 ## Plugin and extension manifests
 
@@ -202,26 +182,22 @@ The following additions preserve licenses and source metadata in their skill dir
 | Component | Source revision | Recorded license |
 | --- | --- | --- |
 | Archify | [tt-a1i/archify](https://github.com/tt-a1i/archify/tree/68be1e0971208ef0b1550ec3b29f3d4d177f3cd6) | MIT; separate font and brand-mark terms |
-| HyperFrames adapter and lock | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/7735338b49ed6e11c227b0710da3bd35c3366b9c) | Apache-2.0; runtime packages not bundled |
 | Taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill/tree/f624f37a8c650b9cc550253104925efe4c8de246) | MIT; photo/font rights separate |
 | Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/c74755d920985f7a92cef691ca970ba95f90126e) | Apache-2.0 |
-| Arena | [Jakeschincariol/arena-skill](https://github.com/Jakeschincariol/arena-skill/tree/df07b8e518e10cdecd8cd7712d9958b6f396250e) | MIT |
-| Gradle, Jackson and Spring proxy specialists | [yalishevant/kotlin-backend-agent-skills](https://github.com/yalishevant/kotlin-backend-agent-skills/tree/fd0ed521d22efd28221d532c9abab97af0b9bf0e) | MIT, copyright 2026 Anton Yalyshev |
-| Penpot UI/UX | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/d6131471b85fbb4799e64175ebc42c9309ecc28a) | MIT |
+| Spring proxy compatibility | [yalishevant/kotlin-backend-agent-skills](https://github.com/yalishevant/kotlin-backend-agent-skills/tree/fd0ed521d22efd28221d532c9abab97af0b9bf0e) | MIT, copyright 2026 Anton Yalyshev |
 | UI UX Pro Max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/09170eec67eefd46a7ae85de61b40c194020f997) | MIT |
 
-Ktor implementation and runtime troubleshooting are locally authored guidance based on linked official documentation; their provenance states that upstream text and code were not vendored. `service-documentation` is also locally authored. It records Zensical 0.0.71 at commit `786383193ba87e7091456e3e30926375b1510127`, under MIT. Only configuration, instructions and dependency locks are included, not Zensical or its dependency binaries.
+`service-documentation` is locally authored. It records Zensical 0.0.71 at commit `786383193ba87e7091456e3e30926375b1510127`, under MIT. Only configuration, instructions and dependency locks are included, not Zensical or its dependency binaries.
 
 ### Separate asset terms and unresolved issues
 
 - Archify's [third-party notices](agent/skills/archify/THIRD_PARTY_NOTICES.md) and font license are retained. Brand vectors include attribution, ShareAlike, non-commercial and trademark restrictions. In particular, the recorded Vue artwork terms are CC BY-NC-SA 4.0. Do not infer commercial redistribution rights from Archify's MIT license.
 - Taste's photo and font URLs do not transfer asset rights. Review the provider's terms before downloading or publishing assets.
-- HyperFrames' lock includes packages with LGPL and other licenses. Dependencies and native binaries are not redistributed here; installation and any later redistribution require their own review.
 - React's existing missing-license-text concern remains unresolved. Supabase, shadcn and locally merged skills with incomplete provenance also remain unresolved; preserving files does not establish redistribution clearance.
 - `grill-me`, `prototype` and `improve-codebase-architecture` record MIT upstream provenance but do not carry standalone license files in the installed source. Review and preserve the applicable upstream copyright and permission text before further redistribution.
-- Existing MPL-2.0 and CC BY-SA obligations noted above still apply. This export does not resolve missing source notices or certify compliance.
+- This export does not resolve missing source notices or certify compliance.
 
-Public portability modifications replace personal paths, require explicit browser selection, remove unavailable company-skill references and omit a project-specific Penpot reference. Generated renders, dependencies, runtime state and private acceptance reports are excluded. Upstream originals and available licenses remain alongside adaptations.
+Public portability modifications replace personal paths, require explicit browser selection for Taste inspection and remove unavailable company-skill references. Generated renders, dependencies, runtime state and private acceptance reports are excluded. Upstream originals and available licenses remain alongside adaptations.
 
 ## Portable refresh: OMP 19.0.0
 
@@ -232,14 +208,6 @@ Files: `agent/skills/documentation-review/`.
 This modified OMP adaptation combines Storybook's documentation-review guidance at revision `f64308bb3b1fc85acddd3b35b43bf8b9d87db823` (MIT, copyright (c) 2024 Storybook) and Cloudflare's Reviewing Docs guidance at revision `64c952815f4fd94e56827d63a08ce64298999579`. Cloudflare's repository documentation license is conservatively applied to the Markdown guidance: CC BY 4.0, attribution to Cloudflare contributors.
 
 The adaptation is distributed under CC BY 4.0. Its [license and attribution](agent/skills/documentation-review/LICENSE.md) preserve source links, modification details, the Storybook MIT notice and CC legal-code links; [provenance](agent/skills/documentation-review/provenance.json) records exact source paths. Preserve those notices. No upstream scripts or runtime are included; no endorsement is implied.
-
-### Tutorial authoring
-
-Files: `agent/skills/tutorial-authoring/`.
-
-Adapted from [jrajasekera/diataxis-documentation](https://github.com/jrajasekera/diataxis-documentation/tree/7345aa8ae02f7aa5e26eaf071e5d4b5c2dbb3de2), revision `7345aa8ae02f7aa5e26eaf071e5d4b5c2dbb3de2`, itself attributed to Diátaxis by Daniele Procida. The adaptation retains CC BY-SA 4.0 terms, attribution, modification notice and legal-code links in [LICENSE.md](agent/skills/tutorial-authoring/LICENSE.md), with exact source paths in [provenance.json](agent/skills/tutorial-authoring/provenance.json).
-
-Preserve attribution and distribute adaptations under the same or a compatible license as required by CC BY-SA 4.0. This applies to the skill adaptation, not automatically to independently authored service documentation or the entire repository. No upstream helpers, installer or site runtime are included; no endorsement is implied.
 
 ### Source-to-documentation workflow
 

@@ -8,7 +8,7 @@ Use for handbook media and portable diagrams/charts embedded in technical docume
 - **Small inline explanations or existing conventions:** native Mermaid/SVG remains appropriate. Do not turn every relationship into a standalone interactive viewer or migrate established diagrams just for uniformity.
 - **Qualitative comparisons:** use a table or a lightweight labelled plot. State that coordinates/rankings are judgments, define axes and ordering, and retain the accessible underlying list/table. Percent-positioned layout coordinates are not measured percentages or validated scores.
 - **Measured data:** select the chart from the question and data. A table alone may be enough. For repeated statistical-chart needs, Vega-Lite is a candidate for a separate scoped admission review, not an installed default. Do not use Archify edges to simulate quantitative chart semantics.
-- **Motion and video:** in handbooks, require an explicit user request. If requested, follow `archify` for trace motion or `hyperframes` for video, preserving complete still/text alternatives. Availability of a video skill does not authorize automatic use. A repository's no-video rule still wins.
+- **Motion and video:** require an explicit request. Use `archify` for trace motion. Preserve complete still and text alternatives, and respect repository restrictions on video.
 
 Chat rendering is not repository rendering. OMP's table charts, Mermaid, and theme-aware SVG do not prove the same source works in GitHub Markdown, a site, PDF, or an offline checkout. Select and verify the intended delivery host; do not add a second visualization of the same information merely for decoration.
 
@@ -22,7 +22,7 @@ For each authored diagram or chart, retain:
 - an adjacent searchable explanation, meaningful labels, and an adequate static or tabular alternative;
 - links that work at the intended page depth and site path prefix.
 
-Use existing metadata or adjacent prose; do not invent unsupported Archify JSON fields, create another permanent manifest, or install a tracking service just to record these facts. For Archify, JSON is authored; HTML/PNG are generated. Update source meaning and regenerate derivatives rather than editing their meaning independently. Adapter Markdown is a link fragment: follow the site's authoring reference to avoid same-stem output collisions.
+Use existing metadata or adjacent prose; do not invent unsupported Archify JSON fields, create another permanent manifest, or install a tracking service just to record these facts. For Archify, JSON is authored and HTML is generated. Update source meaning and regenerate derivatives rather than editing their meaning independently.
 
 Authored flows describe source relationships or explicitly labelled proposed behavior, not measured traffic, elapsed time, atomicity, or guaranteed delivery. Preserve important rejection, unmatched, and partial-failure branches. Keep evidence in the surrounding text so readers and site search do not depend on iframe internals.
 

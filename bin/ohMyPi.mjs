@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // Local adaptation of lawos98/oh-my-pi-config@748e4ec84e82679eb2a702adbb8cfa038dd562f7.
 // Use the installed OMP CLI, not its unpublished source-layout interfaces.
-import { copyFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync, statSync } from "node:fs";
+import { mkdtempSync, realpathSync, rmSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,7 +9,6 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(realpathSync(fileURLToPath(import.meta.url))), "..");
 const manifestPath = join(root, "profiles", "profiles.yml");
 const globalCommands = join(root, "agent", "commands");
-const profileCommands = join(root, "profiles", "commands");
 const reserved = new Set([
   "--profile", "--alias", "--preset", "--provider", "--skills", "--skill", "--no-skills",
   "--only-mcp", "--extension", "-e", "--hook", "--no-extensions", "--trusted-extension", "--plugin-dir",
@@ -66,7 +65,7 @@ function resourceNames(global, selected, key) {
   return [...new Set([...global[key], ...selected[key]])];
 }
 
-async function launch(options, plan, selectedCommands) {
+async function launch(options, plan) {
   const omp = Bun.which("omp");
   if (!omp) throw new Error("omp is not on PATH");
   const temp = mkdtempSync(join(tmpdir(), "ohMyPi-"));
@@ -87,12 +86,6 @@ async function launch(options, plan, selectedCommands) {
   }));` : ""}
 }
 `);
-    if (selectedCommands.length) {
-      mkdirSync(join(temp, "commands"));
-      for (const name of selectedCommands) {
-        copyFileSync(join(profileCommands, `${name}.md`), join(temp, "commands", `${name}.md`));
-      }
-    }
     const defaultModel = plan.modelRoles.default;
     const autoSuffix = ":auto";
     // OMP accepts auto via --thinking, but not as a --model suffix.
@@ -127,7 +120,7 @@ Profiles: ${Object.keys(manifest.types).join(", ")}
 --cwd sets the project; --config adds an OMP overlay. Use -- before option-like prompts.
 --inspect reports local selections without starting OMP, calling a model, or connecting MCPs.
 
-Profiles scope selected skills, MCP servers and this setup's profile-specific commands.
+Profiles scope skills and MCP servers. Commands in agent/commands are global.
 Project and plugin commands remain native. This isn't a permission boundary.
 `);
     return;
@@ -146,28 +139,30 @@ Project and plugin commands remain native. This isn't a permission boundary.
   const selected = select(manifest.types, type, "profile");
   const modelProfile = select(manifest.models, model, "model");
   const skills = resourceNames(manifest.global, selected, "skills");
-  const commands = resourceNames(manifest.global, selected, "commands");
   const mcpServers = resourceNames(manifest.global, selected, "mcpServers");
   if (!skills.length || !mcpServers.length) throw new Error("An empty skill or MCP selection would load all resources");
-  if (commands.some(name => !/^[a-z0-9][a-z0-9-]*$/.test(name))) throw new Error("Invalid command name in profile catalog");
   const plan = {
     model, type, cwd: options.cwd, manifest: manifestPath, statusLabel: `${model} - ${type}`,
     modelRoles: modelProfile.modelRoles, modelSettings: modelProfile.settings ?? {},
-    modelInstructions: modelProfile.instructions ?? "", skills, commands, mcpServers,
+    modelInstructions: modelProfile.instructions ?? "", skills, mcpServers,
   };
   if (typeof plan.modelRoles?.default !== "string" || !plan.modelRoles.default) {
     throw new Error(`Missing default model for '${model}'`);
   }
-  const unavailableCommands = commands.filter(name => {
-    const dir = manifest.global.commands.includes(name) ? globalCommands : profileCommands;
-    return !statSync(join(dir, `${name}.md`), { throwIfNoEntry: false })?.isFile();
-  });
+  const requiredCommands = manifest.global.commands;
+  if (!Array.isArray(requiredCommands) || !requiredCommands.every(name => typeof name === "string" && /^[a-z0-9][a-z0-9-]*$/.test(name))) {
+    throw new Error("global.commands must be a list of command names without extensions");
+  }
+  const commands = statSync(globalCommands, { throwIfNoEntry: false })?.isDirectory()
+    ? Array.from(new Bun.Glob("*.md").scanSync({ cwd: globalCommands }), file => file.slice(0, -3)).sort()
+    : [];
+  const unavailableCommands = requiredCommands.filter(name => !commands.includes(name));
   if (options.inspect) {
-    console.log(JSON.stringify({ ...plan, fileCommands: commands.filter(name => !unavailableCommands.includes(name)), unavailableCommands }, null, 2));
+    console.log(JSON.stringify({ ...plan, commands, fileCommands: commands, unavailableCommands }, null, 2));
     return;
   }
   if (unavailableCommands.length) throw new Error(`Missing command files: ${unavailableCommands.join(", ")}`);
-  await launch(options, plan, commands.filter(name => !manifest.global.commands.includes(name)));
+  await launch(options, plan);
 }
 
 try {

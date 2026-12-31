@@ -1,5 +1,5 @@
-# Single source for ohMyPi model settings, skills, and file commands.
-# Every type receives global skill, command, and MCP server lists plus its own. Duplicates are removed.
+# Shared model settings, required commands, skills, and MCP servers.
+# Every type receives global skill and MCP server lists plus its own. Duplicates are removed.
 defaults:
   model: luna
   type: backend
@@ -134,28 +134,29 @@ models:
       tiny: "lm-studio/qwen4-35b-a3b-uncensored"
 
 global:
-  skills:
-    - i-have-adhd
-    - grill-me
-    - clear-writing
-    - stop-slop
-    - simple-english
-    - humanizer
-    - caveman
-    - ponytail
-    - ponytail-review
-    - karpathy-guidelines
-    - lesson-learned
-    - arena
-    - archify
-    - hyperframes
-    - service-documentation
   commands:
     - pr-review
     - pr-comments
     - learn
     - developer-docs
-    - arena
+    - research-report
+  skills:
+    - i-have-adhd
+    - grill-me
+    - antialgorithm
+    - lateral
+    - premortem
+    - clear-writing
+    - stop-slop
+    - simple-english
+    - humanizer
+    - ponytail
+    - ponytail-review
+    - karpathy-guidelines
+    - lesson-learned
+    - research-writing
+    - archify
+    - service-documentation
   mcpServers:
     - context7:context7
     - github:github
@@ -179,32 +180,21 @@ types:
       - simplify
       - refactoring-specialist
       - testing
-      - test-driven-development
-      - spec-to-code-compliance
       - deprecation-and-migration
       - kotlin-functional-style
       - kotlin-quality-gates
       - kotlin-spring-backend
       - kotlin-spring-hexagonal-service
-      - jackson-kotlin-serialization-specialist
       - kotlin-spring-proxy-compatibility
-      - gradle-kotlin-dsl-doctor
-      - ktor-backend
-      - ktor-runtime-troubleshooting
       - reactive-kotlin
       - api-design
       - api-robustness
-      - database-architect
-      - mongodb-optimizer
       - supabase-postgres-best-practices
-      - infrastructure-review
       - observability-engineering
-      - external-supply-chain-review
       - documentation-and-adrs
       - quick-pr-creator
       - resolving-merge-conflicts
       - writing-for-agents
-    commands: []
 
   frontend:
     mcpServers:
@@ -216,18 +206,14 @@ types:
       - code-research
       - web-research
       - feature-design
-      - customer-evidence
       - domain-modeling
       - prototype
       - typescript-javascript-clean-code
       - react-best-practices
       - product-ui-engineering
       - design-taste-frontend
-      - frontend-testing-debugging
       - impeccable
       - ui-ux-pro-max
-      - penpot-design-studio
-      - penpot-uiux-design
       - shadcn
       - api-design
       - api-robustness
@@ -236,51 +222,12 @@ types:
       - code-review
       - systematic-debugging
       - testing
-      - test-driven-development
       - simplify
       - refactoring-specialist
-      - spec-to-code-compliance
       - deprecation-and-migration
-      - external-supply-chain-review
       - documentation-and-adrs
       - quick-pr-creator
       - resolving-merge-conflicts
-    commands: []
-
-  ux:
-    mcpServers:
-      - penpot
-      - comfy-local
-    skills:
-      - feature-design
-      - customer-evidence
-      - domain-modeling
-      - web-research
-      - design-taste-frontend
-      - impeccable
-      - ui-ux-pro-max
-      - penpot-design-studio
-      - penpot-uiux-design
-      - product-ui-engineering
-      - frontend-testing-debugging
-      - typescript-javascript-clean-code
-      - prototype
-      - documentation-and-adrs
-      - external-supply-chain-review
-    commands: []
-
-  pm:
-    mcpServers: []
-    skills:
-      - feature-design
-      - customer-evidence
-      - business-economics
-      - domain-modeling
-      - web-research
-      - code-research
-      - spec-to-code-compliance
-      - documentation-and-adrs
-    commands: []
 
   research:
     mcpServers:
@@ -288,22 +235,14 @@ types:
       - gitnexus
     skills:
       - web-research
-      - research-writing
       - code-research
       - reverse-engineering
       - media-knowledge
-      - customer-evidence
-      - business-economics
       - domain-modeling
       - documentation-and-adrs
       - documentation-review
-      - tutorial-authoring
       - feature-design
       - software-architecture
-      - spec-to-code-compliance
       - writing-for-agents
       - skill-creator
       - impeccable
-      - external-supply-chain-review
-    commands:
-      - research-report

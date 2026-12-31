@@ -33,7 +33,7 @@ For consequential claims, use: **claim → authoritative evidence → discrepanc
 - For event documentation, check producer/consumer ownership, payload meaning and evidenced handling of duplicates, order, replay and failures. Do not infer guarantees from broker names or from AsyncAPI rendering. State what is unknown instead of manufacturing completeness.
 - Inspect examples as actions a reader may copy: paths and flags must exist; values must be sanitized; prerequisites and safe target environment must be clear; destructive steps need warnings before the action and evidenced recovery. Never invent a rollback command.
 - When an example and schema appear inconsistent, identify the concrete field/type/constraint and evidence. Do not claim payload validation or compatibility testing unless exercised with the relevant approved tooling.
-- Distinguish obsolete descriptions from implementation defects and intended-contract conflicts. Use `spec-to-code-compliance` for the bounded comparison; do not silently rewrite a promise to excuse a bug or accepted ADR history to justify current code.
+- Compare the documented promise with the implementation paths in scope. Distinguish obsolete descriptions from implementation defects and intended-contract conflicts. Do not silently rewrite a promise to excuse a bug or accepted ADR history to justify current code.
 
 ## Report or improve
 
@@ -41,7 +41,7 @@ Return only actionable findings, ordered by reader risk: unsafe instructions or 
 
 Do not flag unsupported theoretical concerns, arbitrary style preferences, missing features outside scope or unchanged pre-existing defects as regressions. Note material out-of-scope issues separately without fixing them. If there are no findings, state that with the inspected scope and evidence limits; do not imply full-service validation.
 
-When edits are requested, follow `documentation-and-adrs` for authoring/source-to-section synchronization, `tutorial-authoring` for learner journeys when available, and `service-documentation` for portal/media delivery. Apply the diagnosis inside the authorized scope and update affected links/examples/visuals together. Do not automatically escalate a local improvement to whole-service regeneration.
+When edits are requested, follow `documentation-and-adrs` for authoring and source-to-section synchronization and `service-documentation` for portal/media delivery. Apply the diagnosis inside the authorized scope and update affected links/examples/visuals together. Do not automatically escalate a local improvement to whole-service regeneration.
 
 Report source inspection, actual checks, unrun checks and unreviewed scope separately. Successful rendering does not prove technical accuracy, and a reader model's answer does not prove factual correctness.
 

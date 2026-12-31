@@ -9,7 +9,7 @@ Searchable local UI/UX guidance: 79 searchable styles (50 active), 192 product p
 
 ## OMP / existing design authority
 
-Use the local search as reference evidence. For Penpot tasks, route execution through `skill://penpot-design-studio`. Existing project requirements, tokens, fonts and components take precedence over generated suggestions. In Level-Life, `design/DESIGN.md` and `design/mockup-plan.md` remain authoritative for their stated status; do not create a competing MASTER.md or pick a frontend stack. Use focused `--domain` searches by default. A `--design-system` result is a proposal and should remain unpersisted unless the user requested a new artifact at a known destination. Pixel/fantasy art direction is not grounds for removing accessible everyday controls.
+Use the local search as reference evidence. For Penpot edits, confirm access to the target objects and use the authorized Penpot connection. Existing project requirements, tokens, fonts and components take precedence over generated suggestions. In Level-Life, `design/DESIGN.md` and `design/mockup-plan.md` remain authoritative for their stated status; do not create a competing MASTER.md or pick a frontend stack. Use focused `--domain` searches by default. A `--design-system` result is a proposal and should remain unpersisted unless the user requested a new artifact at a known destination. Pixel/fantasy art direction is not grounds for removing accessible everyday controls.
 
 ## When to Apply
 

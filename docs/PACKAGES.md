@@ -24,8 +24,7 @@ Use [Tersio instead of standalone Ponytail](../plugins/README.md) to avoid dupli
 | [Launcher](../bin/README.md) | Combines model and role selections. Requires Bun and the installed OMP CLI. |
 | Impeccable | Default product-interface design and accessibility guidance. |
 | Taste | Explicit Taste or art-directed marketing work. Asset searches and downloads require approval. |
-| Archify | Interactive architecture and workflow diagrams with editable source and a static preview. |
-| HyperFrames | Explanatory video when motion helps. Requires its separate local runtime; preserve a text or static alternative. |
+| Archify | One standalone interactive HTML file per diagram. No separate rendering runtime or Chrome installation required. |
 | Service documentation | Local-first Zensical documentation sites. Runtime dependencies are separate from skill instructions. |
 
 Skill provenance and license files record upstream revisions and local adaptations. Keep those files with the skills. Do not automatically load both Impeccable and Taste or install optional runtimes merely because a skill is present.
@@ -38,7 +37,7 @@ These integrations are not direct dependencies in `plugins/package.json`. Config
 - **GitHub:** authentication and permissions depend on the selected transport. Publishing reviews or changing remote state requires explicit authorization.
 - **GitNexus:** repository graph search and impact analysis require an index. An index can be incomplete or stale; current source remains authoritative.
 - **REA:** reverse-engineering tools require a separately configured server and any required native backends. Target execution and runtime access need explicit authorization.
-- **Language servers:** navigation and diagnostics require separately installed servers. Bootstrap skills do not include server binaries.
+- **Language servers:** navigation and diagnostics require separately installed servers.
 - **Image and video tools:** configure runtimes separately. Model downloads, third-party nodes, paid generation, and private uploads are not authorized by selecting a role.
 - **OMP Browser Relay:** optional access to existing browser tabs. Its extension can act in logged-in sessions; tab selection is not a permission sandbox. Keep its control endpoint on loopback and do not forward it. Consequential actions need explicit instructions.
 

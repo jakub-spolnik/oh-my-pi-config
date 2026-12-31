@@ -30,4 +30,4 @@ For diagrams in a handbook, follow `service-documentation`; for a standalone des
 
 Review the specification against the confirmed intent: every in-scope behavior has a defined outcome or a visible unresolved issue; acceptance scenarios exercise real boundaries; design does not silently add requirements; non-goals and compatibility are explicit where they affect the decision.
 
-Use `documentation-and-adrs` for durable writing quality and consequential decisions. Use `spec-to-code-compliance` when asked to compare the specification with implementation; report that comparison separately from specification approval or passing runtime checks. Verification follows the shared execution policy, not an automatic test suite or model-review loop.
+Use `documentation-and-adrs` for durable writing quality and consequential decisions. When asked to compare the specification with implementation, trace each in-scope requirement to source evidence and flag gaps. Report that comparison separately from specification approval or passing runtime checks. Verification follows the shared execution policy, not an automatic test suite or model-review loop.

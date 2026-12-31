@@ -23,7 +23,7 @@ The launcher selects `ponytail` and `ponytail-review` from Tersio. See the [skil
 
 ## Selected MCP integrations
 
-[profiles.yml](../profiles/profiles.yml) selects server names, not connection setup or credentials. These are all public selections. PM adds no servers beyond the two global selections.
+[profiles.yml](../profiles/profiles.yml) selects server names, not connection setup or credentials. These are all public selections.
 
 | Integration / configured ID | Purpose and example request | Prerequisite and boundary |
 | --- | --- | --- |
@@ -31,8 +31,8 @@ The launcher selects `ponytail` and `ponytail-review` from Tersio. See the [skil
 | GitHub — `github:github` | Repositories and PRs. “Summarize this PR's review comments.” All roles. | Authentication and repository access. Remote changes need authorization. |
 | GitNexus — `gitnexus` | Graph search and impact. “Find callers affected by this change.” Backend, frontend, research. | Installed server and suitable index. Check freshness against current source. |
 | JetBrains IDE — `jetbrains-ide` | IDE integration. “Use the available IDE tools to inspect this project.” Backend, frontend. | Separately configured IDE connection and open project. Operations depend on the mounted server. |
-| Penpot — `penpot` | Editable designs. “Inspect this page and propose accessible layout changes.” Frontend, UX. | Separate connection and file access. Editing, publishing, and sharing need authorization. [Setup](../agent/skills/penpot-uiux-design/references/setup-troubleshooting.md). |
-| Comfy local — `comfy-local` | ComfyUI workflows and images. “Inspect available workflows before proposing generation.” Frontend, UX. | Separate server and suitable models. Downloads, third-party nodes, and paid generation need authorization. |
+| Penpot — `penpot` | Editable designs. “Inspect this page and propose accessible layout changes.” Frontend. | Separate connection and file access. Editing, publishing, and sharing need authorization. |
+| Comfy local — `comfy-local` | ComfyUI workflows and images. “Inspect available workflows before proposing generation.” Frontend. | Separate server and suitable models. Downloads, third-party nodes, and paid generation need authorization. |
 | REA — `rea` | Authorized reverse engineering. “Inspect this local binary without executing it.” Research. | Separate server and required native backends. Runtime access, target execution, and device changes need explicit scope. |
 
 The public [MCP manifest](../agent/mcp.json) contains only the GitNexus definition, with read-only mode requested. GitHub and Context7 definitions come from their plugins. Other selected servers need separate local configuration. Selection does not force-enable a disabled server or install missing dependencies. See [integration boundaries](PACKAGES.md#optional-integrations).
@@ -41,7 +41,7 @@ The public [MCP manifest](../agent/mcp.json) contains only the GitNexus definiti
 
 These belong to OMP or its native configuration, not the three-plugin inventory.
 
-- **LSP** — Symbol navigation, references, and diagnostics. Ask: “Find this symbol's references with LSP.” Requires a compatible language server and project configuration. Bootstrap skills are instructions, not installed server binaries.
+- **LSP** — Symbol navigation, references, and diagnostics. Ask: “Find this symbol's references with LSP.” Requires a compatible language server and project configuration.
 - **Mnemopi memory** — Per-project recall and retention, with passive autolearning configured. Ask: “Recall our decision about this service” or “Remember this verified project constraint.” Requires the native memory backend. Do not retain credentials or treat recalled facts as stronger than current evidence. Automatic post-stop continuation is disabled. This export contains settings, not another machine's memories.
 - **Bundled subagents** — Delegate independent investigation, implementation, or review. Ask: “Use a scout to locate the relevant implementation.” Requires an available bundled agent and model access. The supplied settings disable task isolation, so delegation is not a filesystem sandbox. Keep one writer per shared file.
 

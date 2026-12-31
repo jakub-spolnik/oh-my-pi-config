@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/mankidev/antialgorithm",
+  "commit": "71e13cd50228f9191d941e969ed5cb4b3f952224",
+  "source_files": [
+    "SKILL.md",
+    "visuals.md"
+  ],
+  "license": "MIT",
+  "adaptation": "Opt-in creative guidance only. Uses the current brief instead of persisted seeds or move history. Omits Python scripts, automated image checks and plugin files."
+}

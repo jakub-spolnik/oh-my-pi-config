@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/human-avatar/skills-for-humanity",
+  "commit": "a30df8b67698ccb03ef5e35d68c2eddc5321ad3f",
+  "source_files": [
+    "skills/s4h-decision-premortem-analysis/SKILL.md"
+  ],
+  "license": "MIT",
+  "adaptation": "Standalone opt-in adaptation. Replaces Claude-specific prompts and sibling menus with a bounded risk review. No installer, hooks, tool calls or automatic follow-up."
+}

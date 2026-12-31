@@ -73,7 +73,7 @@ discriminating observation first. Do not present a list of untested fixes as an 
   disappear.
 - If an observation disproves the hypothesis, retain the evidence and revise the explanation. If a test/build/lint/format check failed, stop under the global policy rather than starting another experiment or repair.
 
-When a lasting regression test can protect the observable behavior, add one at a stable public boundary. Invoke test-driven-development only under that skill's explicit opt-in conditions. Otherwise follow the global execution policy; adding a regression test does not authorize a Red-Green execution loop. For environmental or unreliable reproductions, retain the diagnostic evidence and state the verification limit.
+When a lasting regression test can protect the observable behavior, add one at a stable public boundary. Follow the global execution policy; adding a regression test does not authorize a Red-Green execution loop. For environmental or unreliable reproductions, retain the diagnostic evidence and state the verification limit.
 
 ### 4. Fix and verify
 

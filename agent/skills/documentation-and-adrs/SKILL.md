@@ -30,7 +30,7 @@ For substantial documentation, read [AUTHORING.md](./AUTHORING.md). Use layered,
 
 For generating or synchronizing current-system docs from code, read [SOURCE-TO-DOCS.md](./SOURCE-TO-DOCS.md): source-backed page catalogues, vertical-path discovery, review baselines and dependent-page/visual updates. `/developer-docs` provides create, update, regenerate, improve and read-only audit modes. This is not a new wiki runtime or a specification inferred from implementation.
 
-When available, use `tutorial-authoring` for hands-on learner journeys and `documentation-review` for requested substantive audits/critiques or diagnosis before documentation improvements. They own learner checkpoints and review diagnosis respectively, not a new renderer or evidence tracker. Do not add a second reviewer pass or execute a tutorial merely because a specialist is available.
+For hands-on tutorials, give learners observable checkpoints. Use `documentation-review` for requested substantive audits/critiques or diagnosis before documentation improvements. Do not add a second reviewer pass or execute a tutorial merely because a specialist is available.
 
 ## ADR gate
 

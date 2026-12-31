@@ -61,8 +61,7 @@ For new sites keep `docs_dir = "docs"`, `site_dir = "site"`, and `use_directory_
 - Link Markdown pages by their source paths, such as `media.md`.
 - Link assets with relative paths, such as `assets/system.html`, not `/assets/system.html`.
 - Raw HTML paths resolve from the generated page. A nested page needs the corresponding `../` path.
-- Keep related adapter output files together, including the static composition referenced by video playback HTML.
-- Keep adapter-generated Markdown link fragments outside `docs/`. With `use_directory_urls = false`, `assets/system.md` renders to `assets/system.html` and can overwrite the actual interactive HTML; the same applies to video playback fragments. Paste links into the owning documentation page instead.
+- Keep editable diagram JSON alongside the standalone HTML when safe to publish. Do not create a same-stem Markdown page: `assets/system.md` would overwrite `assets/system.html` during the build.
 
 The local template omits `site_url`. Before publication, set it inside `[project]` to the actual canonical URL, including any repository prefix and a trailing slash. For example, a project site uses `https://OWNER.github.io/REPOSITORY/`; an account root site uses `https://OWNER.github.io/`. These are illustrative values, not destinations to use unchanged. A custom domain may use a different path.
 
@@ -128,4 +127,4 @@ The four top-level action commits were resolved from official repositories on 20
 - [upload-pages-artifact v3 source](https://github.com/actions/upload-pages-artifact/blob/56afc609e74202658d3ffba0e8f6dda462b719fa/action.yml)
 - [deploy-pages v4 source](https://github.com/actions/deploy-pages/blob/d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e/action.yml)
 
-Read the installed Archify and HyperFrames skills for their local adapters and media contracts. This reference does not replace those instructions or authorize rendering, verification, installation, or publication.
+Read the installed Archify skill for its local renderer and diagram contract. This reference does not replace those instructions or authorize rendering, verification, installation, or publication.

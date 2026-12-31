@@ -46,7 +46,7 @@ This skill sets the default writing style; it does not add a separate rewrite pa
 - `i-have-adhd` owns attention-friendly reply structure and completion of the user's full request.
 - `simple-english` adds technical-prose and runbook guidance within its scope; use strict ASD-STE100 only on explicit request.
 - `stop-slop` handles ordinary anti-slop and prose cleanup. `humanizer` handles explicitly requested humanizing or naturalizing of existing documentation, with its preservation rules. Do not stack full rewrite passes.
-- When available, `documentation-and-adrs`, `service-documentation`, and `tutorial-authoring` own their respective document workflows. Keep requirements and contracts exact. For handbook diagrams and authorized video, follow `service-documentation`, `archify`, and `hyperframes` as applicable.
+- Use `documentation-and-adrs` for durable technical writing and `service-documentation` for handbooks. Keep requirements and contracts exact. Use `archify` for standalone interactive HTML diagrams.
 - For agent-facing instructions, use `writing-for-agents` and, for skills, `skill-creator` when available; clarity must not remove operational constraints.
 
 ## Finish

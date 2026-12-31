@@ -4,7 +4,7 @@ Start here to find what is available and how to ask for it.
 
 | Guide | What you will find |
 | --- | --- |
-| [Commands](COMMANDS.md) | All six custom slash commands, examples, profile availability, and edit/publication limits |
+| [Commands](COMMANDS.md) | All five global slash commands, examples, and edit/publication limits |
 | [Skills](SKILLS.md) | Every maintained skill, grouped by task, with a purpose and example request |
 | [Extensions and integrations](EXTENSIONS.md) | Plugins, browser relay, MCP integrations, and native helpers |
 | [Packages](PACKAGES.md) | Source pins, dependencies, configuration ownership, and setup boundaries |
@@ -18,7 +18,7 @@ From your project directory:
 ohMyPi -model=luna -type=backend
 ```
 
-Choose `backend`, `frontend`, `ux`, `pm`, or `research`. Model choices are `luna`,
+Choose `backend`, `frontend`, or `research`. Model choices are `luna`,
 `astra`, `sol`, `terra`, and `f2p`. Omit options to use the configured defaults.
 
 To inspect the selected catalog without model requests or MCP connections:
@@ -27,7 +27,7 @@ To inspect the selected catalog without model requests or MCP connections:
 ohMyPi -model=astra -type=research --inspect
 ```
 
-Check the selected names and `unavailableCommands`. Inspection does not test
+Check the selected names and `fileCommands`. Inspection does not test
 skills, providers or MCP servers. Restart OMP after resource changes.
 
 ## Names mean different things

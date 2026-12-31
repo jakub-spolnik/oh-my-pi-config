@@ -1,18 +1,16 @@
 # Commands quick reference
 
 Run these inside an OMP conversation opened from the repository you want to work on.
-The five global workflows live in `agent/commands/`. The research profile adds
-`/research-report` from `profiles/commands/`. These are agent instructions,
-not shell commands or permission sandboxes.
+All five workflows live in `agent/commands/` and are available in every profile.
+These are agent instructions, not shell commands or permission sandboxes.
 
 | Command | What it does | Example | Profiles |
 | --- | --- | --- | --- |
 | [pr-review](../agent/commands/pr-review.md) | Reviews local changes or a specified PR and writes `PR_REVIEW.md` in both modes. Does not edit source or publish. | `/pr-review` or `/pr-review 42` | All |
 | [learn](../agent/commands/learn.md) | Extracts verified lessons from this conversation; asks before saving memory or a reusable skill. | `/learn request validation` | All |
 | [developer-docs](../agent/commands/developer-docs.md) | Creates, updates, regenerates or improves source-backed docs and their visuals. `audit` reports gaps without edits. | `/developer-docs regenerate onboarding journeys` | All |
-| [arena](../agent/commands/arena.md) | Compares approaches, then follows the chosen available command's workflow once. | `/arena developer-docs explain the request flow` | All |
 | [pr-comments](../agent/commands/pr-comments.md) | Reads all PR comments, writes `PR_COMMENTS.md`, and applies supported fixes locally. Does not reply on GitHub. | `/pr-comments 42` | All |
-| [research-report](../profiles/commands/research-report.md) | Saves cited findings locally without editing the research subject. | `/research-report compare deployment options` | Research |
+| [research-report](../agent/commands/research-report.md) | Saves cited findings locally without editing the research subject. | `/research-report compare deployment options` | All |
 
 ## Arguments and limits
 
@@ -30,15 +28,13 @@ not shell commands or permission sandboxes.
   HTML sites and rendered ADRs follow the command's
   [HTML-site diagram contract](../agent/commands/developer-docs.md#html-site-diagram-contract):
   one full-width, content-height iframe per interactive diagram, with outer-page
-  scrolling and searchable adjacent explanation/evidence. Keep editable sources
-  and generated static assets for offline/export delivery, not duplicate page visuals.
+  scrolling and searchable explanation and evidence alongside the diagram.
+  Archify produces one standalone interactive HTML file per diagram.
   ADR requests also follow the shared [ADR authoring style](ADR-AUTHORING.md): full
   tabbed options with implementation steps, relevant examples and Positive/Negative
   callouts, not comparison tables alone. The global rule applies this ADR default
   across direct skill use and ordinary conversations as well as this command;
   accepted decisions stay accepted and team proposals stay unselected.
-- `/arena <command> <prompt>`: the target must be available in the current profile.
-  It does not wrap shell commands or arbitrary built-in UI actions. It uses extra model work.
 - `/learn`: does not automatically select newly created skills in launcher profiles.
 - `/research-report`: omit the argument to save findings from the active conversation or supply a topic and optional output path. By default in a repository it writes `research/<topic-slug>.md`. It does not publish or silently overwrite reports.
 - For local simplification, ask to simplify the target without changing behavior or use the `simplify` skill.
