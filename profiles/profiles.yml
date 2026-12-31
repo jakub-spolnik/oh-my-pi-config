@@ -1,5 +1,5 @@
-# Single source for ohMyPi model settings, skills, and file commands.
-# Every type receives global skill, command, and MCP server lists plus its own. Duplicates are removed.
+# Single source for ohMyPi model settings, skills, and MCP servers.
+# Every type receives global skill and MCP server lists plus its own. Duplicates are removed.
 defaults:
   model: luna
   type: backend
@@ -148,12 +148,6 @@ global:
     - research-writing
     - archify
     - service-documentation
-  commands:
-    - pr-review
-    - pr-comments
-    - learn
-    - developer-docs
-    - research-report
   mcpServers:
     - context7:context7
     - github:github
@@ -192,7 +186,6 @@ types:
       - quick-pr-creator
       - resolving-merge-conflicts
       - writing-for-agents
-    commands: []
 
   frontend:
     mcpServers:
@@ -226,7 +219,6 @@ types:
       - documentation-and-adrs
       - quick-pr-creator
       - resolving-merge-conflicts
-    commands: []
 
   research:
     mcpServers:
@@ -245,4 +237,3 @@ types:
       - writing-for-agents
       - skill-creator
       - impeccable
-    commands: []

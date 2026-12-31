@@ -25,7 +25,7 @@ globally. No profile adds its own commands.
 
 Each launch uses temporary settings and a status extension. The launcher removes these temporary files on exit. Plain `omp` does not apply this launcher's role filtering.
 
-`--inspect` prints the plan and checks command files without starting OMP.
+`--inspect` prints the plan and lists command files without starting OMP.
 It does not check installed skills, MCP connections or provider access.
 `--cwd` selects the project; `--config` adds a settings overlay. Use `--` before a prompt that resembles an option.
 

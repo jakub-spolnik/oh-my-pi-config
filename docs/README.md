@@ -27,7 +27,7 @@ To inspect the selected catalog without model requests or MCP connections:
 ohMyPi -model=astra -type=research --inspect
 ```
 
-Check the selected names and `unavailableCommands`. Inspection does not test
+Check the selected names and `fileCommands`. Inspection does not test
 skills, providers or MCP servers. Restart OMP after resource changes.
 
 ## Names mean different things
